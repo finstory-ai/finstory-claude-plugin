@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.17 (2026-10-22)
+
+- `board-story`: rolling a deck forward copies it first (`story_create` with `copyFrom`) and moves the copy, so last period's deck stays as it was. The deck itself is moved only when the user asks for that, or on a connector without `copyFrom`. Needs the finstory connector with `copyFrom` (KAN-307).
+
 ## 1.0.16 (2026-10-18)
 
 - `finstory-scroll-story`: the "Always allow" note moves to the start. The host asks permission the first time each finstory tool is used, reading tools included, so the skill tells the user in its first reply line, before any finstory call; in the 18 Oct test the note placed before the first save never reached the user (KAN-269).
