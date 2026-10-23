@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.18 (2026-10-23)
+
+- `report-builder`: a drilldown goes on an account that adds up lines the statement does not show, never on a subtotal such as gross margin, EBITDA or net income, which would open lines the statement already shows. Found when a P&L got drilldowns on its subtotals too.
+
 ## 1.0.17 (2026-10-22)
 
 - `board-story`: rolling a deck forward copies it first (`story_create` with `copyFrom`) and moves the copy, so last period's deck stays as it was. The deck itself is moved only when the user asks for that, or on a connector without `copyFrom`. Needs the finstory connector with `copyFrom` (KAN-307).
