@@ -141,7 +141,7 @@ included, so a short form must read well on its own.
 
 | type | fields | storylib |
 |---|---|---|
-| `bars` | `unit`, `categories[]`, `series[{name, role, values[], forecastFrom, forecastLabel}]`, `marker{name, values[]}` (budget / last-year ticks on the focal series), `labels: "auto" \| "all" \| "focal" \| "none"`, `categoryShort[]`, `drill[]` (a chapter id per category, or null), `yMin`, `yMax`, `dp`, `events[]` (see line) | `bars(cats, [(name, values, role)], unit, marker=(name, values))` |
+| `bars` | `unit`, `categories[]`, `series[{name, role, values[], forecastFrom, forecastLabel}]`, `marker{name, values[]}` (budget / last-year ticks on the focal series), `labels: "auto" \| "all" \| "focal" \| "none"`, `categoryShort[]`, `drill[]` (a chapter id per category, or null), `yMin`, `yMax`, `dp`, `events[]` (see line), `line{name, values[], unit, role}` (a line on a right-hand axis) | `bars(cats, [(name, values, role)], unit, marker=(name, values))` |
 | `line` | `unit`, `categories[]`, `series[{name, role, values[] (null ends a line), dash: "dashed" \| "dotted", dashedFrom}]`, `labels: "auto" \| "all" \| "none"`, `bands[{from, to, fromCat, label, above, below, basis}]`, `refs[{value, label, basis}]`, `zeroBased` (false for ratios), `hideEndLabels`, `categoryShort[]`, `events[{at, label, pos: "start" \| "mid" \| "end", tone}]` or `{from, to, label}` | `line(cats, series, unit, **kw)` |
 | `hbars` | `unit`, `mode: "value" \| "variance"`, `rows[{label, short, value, compare, note, role, drill}]`, `total{label, short, value, note}`, `sort: "desc" \| "asc" \| "abs"` (default: as given), `valueName`, `compareName`, `goodLabel`, `badLabel`, `tipNote` | `hbars([(label, value, note, compare)], unit, mode, total=(label, value), shorts={})` |
 | `waterfall` | `unit`, `legUnit` (format of the legs and the pill when it differs, e.g. totals `pct`, legs `pts`), `start{label, value, short}`, `legs[{label, value, short, tone, drill, subtotal}]`, `end{label, value, short}`, `goal{value, label, basis}`, `invert` (cost bridge: up is bad), `pill`, `pillTone`, `vsLabel`, `axisFrom`, `allowGap`, `layout: "auto" \| "vertical" \| "horizontal"` | `bridge((label, v), [(label, v, short)], (label, v), unit)` |
@@ -160,6 +160,10 @@ Notes on behaviour:
   otherwise the focal series' max, min (when negative) and last; `"all"` labels every bar of every series (the
   comparison series in grey); `"focal"` every bar of the focal series; `"none"`. Two measures in one bar chart is a
   smell: one chart per measure. `forecastFrom: 6` draws the focal bars from index 6 in light blue with a legend.
+  `line` draws a rate or count over the bars against its own right-hand scale in its own `unit` (emails sent with the
+  open rate): one value per category, figures like any series, role `ink` by default. Its legend entry reads
+  "<name> (right)", and the tooltip and Data table show it beside the bars. One line only; keep it to a measure
+  whose scale differs from the bars'.
 - **line**: end labels name each series when there are two or more. Value labels (`labels`): `"auto"` labels the max
   and the last point (every point for one short series), `"all"` every point of the focal series, `"none"`; labels
   that would collide are dropped, the latest point winning, and a `callout` replaces the label at its point.

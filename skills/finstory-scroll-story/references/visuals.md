@@ -50,6 +50,7 @@ its components (KPI cards, charts, tables) and their figures.
 | Actual vs budget vs last year of one figure | `columns` with `delta` | three columns, bracket between two |
 | Gauge, progress to target | `hbars` with `compare`, or a KPI tile with a `trend` goal | the tick is the target |
 | Bullet (actual vs target per row) | `hbars` with `compare` | the tick is the target |
+| A volume and a rate over time (emails and open rate) | `bars` with a `line` | the line reads against the right-hand axis |
 | Two periods across named items (channels, stores) | `hbars` with `compare` (this year bar, last year tick) | reads better than two-series bars with long names |
 | P&L or KPI table | `table` with `pl_row()` / `ratio_row()` | wide ones go to the appendix |
 | Matrix of variances (lines × months, stores × lines) | `table` with `heat` | `scale: "div"`; `invert` on cost rows |

@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.21 (2026-10-24)
+
+- `finstory-scroll-story`: bars take a `line` drawn against a right-hand axis in its own unit (a volume with a rate). Needs the finstory app and connector with this option (KAN-358).
+
 ## 1.0.20 (2026-10-24)
 
 - `finstory-scroll-story`: the spec and visuals guides list only what finstory draws (meter, heatmap, scatter, html, step `upto` and `zoom` are gone). New in the spec: a waterfall leg can be a `subtotal` bar and a waterfall takes a `goal` line; a columns `delta` takes `invert`; several `$series` in one list join into one series; a KPI tile with a `basis` shows its marker; dashed lines get dashed legend swatches; the table bar column is headed with its column name. Needs the finstory app and connector with these options (KAN-354, KAN-355).
