@@ -1,8 +1,9 @@
 # Choosing visuals
 
-> **finstory draws nine of these types: bars, stacked (shares only), hbars, columns, waterfall, line, table, cards and
-> timeline**, and a chapter of words alone needs no visual (a statement, section 4). Meter, heatmap, scatter and html
-> are refused on save; use the mapping below to pick one of the nine. The
+> **finstory draws nine of these types: bars, stacked (shares, or amounts to scale), hbars, columns, waterfall, line,
+> table, cards and timeline**, and a chapter of words alone needs no visual (a statement, section 4). Meter, heatmap,
+> scatter and html are refused on save; use the mapping below to pick one of the nine. In finstory a heatmap is a
+> `table` with `heat`, spark tiles are KPI tiles with a `trend`, and dated events go on a line or bars as `events`. The
 > snippets name the old `storylib` helpers only to show the shape: write the fields as JSON, with figures as
 > references (reference-format.md).
 
@@ -43,7 +44,7 @@ its components (KPI cards, charts, tables) and their figures.
 | Column chart over months | `bars` | budget or last year as `marker`, or as a second series |
 | Line chart over months | `line` | ratios: `zeroBased=False`; a projection: `dashedFrom`; a target range: `bands`; actual, budget and forecast lines: `dash` |
 | Combo (bars + line on two axes) | `bars` and `line`, two visuals | the line usually carries a % (margin, growth) |
-| Stacked columns by segment | `stacked` | shares only (the mix); series hold the amounts; max 5 segments |
+| Stacked columns by segment | `stacked` | shares (the mix), or `mode: "amounts"` to scale; series hold the amounts; max 5 segments |
 | Pie or donut | `hbars` sorted, `unit="pct"` | or `stacked` share with one column when 2–4 parts |
 | Variance table, B/(W) by row | `hbars` with `mode="variance"` | sort `"desc"` (best to worst, so colours don't zig-zag); cost rows: B/(W), not the raw change |
 | Actual vs budget vs last year of one figure | `columns` with `delta` | three columns, bracket between two |
@@ -75,8 +76,11 @@ its components (KPI cards, charts, tables) and their figures.
 | one figure against two comparisons | `columns` | `columns([("2025", ly), ("Budget", b), ("2026", a)], "m", delta=(1, 2))` (for a % the pill reads in pts) |
 | progress to a goal | `meter` | `meter(("Actual", 0.33), (0.25, 0.40), marks=[("Budget", 0.316)], goal=("Target", 0.35))` |
 | how two measures relate across items | `scatter` | `scatter([(name, growth, margin, size, group)], "pct", "pct")` |
-| a variance for every item and month | `heatmap` | `heatmap(MONTHS[:9], [(line, vals, is_cost)], "k", mode="diverging")` |
-| many KPIs, each with a trend | `spark_tiles` | `spark_tiles([(label, series, "38.9%", "+0.6 pts", "good")])` |
+| a variance for every item and month | `heatmap` | `heatmap(MONTHS[:9], [(line, vals, is_cost)], "k", mode="diverging")`; in finstory a `table` with `heat` (`scale: "div"`) |
+| many KPIs, each with a trend | `spark_tiles` | `spark_tiles([(label, series, "38.9%", "+0.6 pts", "good")])`; in finstory `kpis` (or hero `trio`) with `trend` |
+| how a total is built (by plan, by month; billed plus still to bill) | `stacked` amounts | `{"type": "stacked", "mode": "amounts", "unit": "k", …}`, the open part with role `soft` |
+| what happened when (a price change, a launch) | `line` or `bars` with `events` | `"events": [{"at": "Feb", "label": "Price up 9 Feb", "pos": "start"}]` |
+| retention by cohort, a sensitivity grid | `table` with `heat` | `"heat": {"cols": [0, 1, 2, 3]}`; levers sized by impact: `barCol` |
 | figures to look up, not compare | `table` | `table(cols, [pl_row(...)], sign_cols=[2, 3])` |
 | reasons, priorities, risks | `cards` | `cards([("01", "Price", "…"), ("02", "Mix", "…")])` |
 

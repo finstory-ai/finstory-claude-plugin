@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.19 (2026-10-24)
+
+- `finstory-scroll-story`: four engine options in the spec and visuals guides. Line and bars take `events` (a dated rule or a shaded window on the time axis, which a step can light); `stacked` takes `mode: "amounts"` (columns to scale, a `soft` part drawn light); KPI tiles, hero trio figures (which also take `tone`) and table rows take a `trend` sparkline; chapter tables take `heat` shading and a `barCol` bar. A trend's values and goal and a table's `heat.mid` are figures. Needs the finstory app and connector with these options (KAN-348).
+
 ## 1.0.18 (2026-10-23)
 
 - `report-builder`: a drilldown goes on an account that adds up lines the statement does not show, never on a subtotal such as gross margin, EBITDA or net income, which would open lines the statement already shows. Found when a P&L got drilldowns on its subtotals too.
