@@ -58,7 +58,7 @@ Any text field can hold `{{name|format}}`:
 | format | reads | use |
 |---|---|---|
 | `money` (the default) | $12.7M, $354K, $950 | money in text and KPI tiles |
-| `k` / `m` | 12,705 / 12.7 | table cells in $000 or $M |
+| `k` / `m` | 12,705 / 12.7 | table cells in $000 or $M; below $100K write `k.1` (12.7) or `num` ($12,656), as `k` rounds $12,656 to 13 |
 | `num` | 1,250 | counts |
 | `pct` | 39.4% | a ratio, a % change, a share |
 | `pts` | 1.4 pts | a change in a ratio |

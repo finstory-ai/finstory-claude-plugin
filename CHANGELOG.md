@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.22 (2026-10-24)
+
+- `finstory-scroll-story`: the format reference says to write `k.1` or `num` for amounts below $100K, as `k` rounds them to whole thousands (KAN-363).
+
 ## 1.0.21 (2026-10-24)
 
 - `finstory-scroll-story`: bars take a `line` drawn against a right-hand axis in its own unit (a volume with a rate). Needs the finstory app and connector with this option (KAN-358).
