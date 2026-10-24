@@ -82,6 +82,8 @@ Any text field can hold `{{name|format}}`:
     left out)
   - `{"$series": "stores", "col": "Actual", "rows": ["Example Store A", "Example Store B"]}` — one column down rows
     (all rows when `rows` is left out)
+  - Several in one list join into one series, each point with its own receipt: actuals, then the forecast, then the
+    plan on one axis, `"values": [{"$series": "act", "row": "Run rate"}, {"$series": "fcst", "row": "Run rate", "cols": [9, 10, 11]}, "plan27"]`.
 - Categories and labels are words you write; they must match the series length (finstory's checker says so when they
   do not).
 
@@ -95,7 +97,8 @@ A table cell (`cells`) is text: a placeholder (`"{{rev|k}}"`) or a figure with a
 
 A waterfall's `start`, `legs` and `end` values are figures. When the legs do not add up to the end, finstory adds one
 more leg itself, "Other", with its own receipt (the figures are unrounded, so a gap is always what the listed legs
-leave out). So list the legs that matter (seven at most) and let finstory show the rest.
+leave out). So list the legs that matter (seven at most) and let finstory show the rest. A `subtotal` leg is left out
+of that sum, and a `goal` value is a figure like any other.
 
 ## 7 · What is refused
 

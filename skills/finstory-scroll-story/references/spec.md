@@ -3,11 +3,9 @@
 > **How this applies inside finstory.** This file lists every field finstory's story engine draws. You write the same
 > fields through the connector, but every number is a reference (reference-format.md): the numbers shown below are
 > what finstory fills in. finstory draws bars, stacked (shares, or amounts with `mode: "amounts"`), hbars, columns,
-> waterfall, line, table, cards and timeline, and a chapter with no visuals at all (a statement, section 6); meter,
-> heatmap, scatter and html are refused (a table's `heat` shades a grid, a KPI tile's `trend` draws a sparkline), as are
-> stacked `totals`/`valueUnit`, line `area`, `forecastLabel`, `showBands`, `bandsLegend` and band `tone`,
-> step `zoom`/`upto`/`bands`, the theme button and `meta.storyUrl`'s link. Sections 9's `storylib`/`storykit` checks are replaced by finstory's own
-> checks on save and in the app.
+> waterfall, line, table, cards and timeline, and a chapter with no visuals at all (a statement, section 6). Any other
+> type or field is refused by name (a table's `heat` shades a grid, a KPI tile's `trend` draws a sparkline). Section 9's
+> `storylib`/`storykit` checks are replaced by finstory's own checks on save and in the app.
 
 The page is one JSON spec (`story.json`) rendered by `assets/engine.js`. Builders write it with
 `scripts/storylib.py`; this file lists every field the engine reads, so you can also write or patch JSON by hand.
@@ -25,9 +23,7 @@ Contents: 1 Top level · 2 Lens · 3 Hero · 4 Chapters · 5 Steps and focus · 
     "company": "Born2Cycle Group",          // top bar
     "context": "May 2026 Board Review",     // top bar, after the company
     "description": "one line",              // page description
-    "storyUrl": "https://app.finstory.ai/story/<id>",   // "Open in finstory" button (https only)
     "currency": "$",                        // symbol used by axes, tooltips and money units
-    "source": "Built from the finstory story “…” · figures as of 8 Oct 2026"   // footer
   },
   "lens": { … },        // optional compare switch, section 2
   "hero": { … },        // section 3
@@ -70,7 +66,7 @@ with other ids. A story has at most one lens.
 }
 ```
 A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its `trend` (section 4, `kpis`). The
-`stat` takes no trend; its `delta` is grey unless it has a `tone`.
+`stat` takes no trend; its `delta` gets an arrow like a KPI tile's and is grey unless it has a `tone`.
 
 ## 4 · Chapters
 
@@ -82,8 +78,7 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
   "eyebrow": "May 2026 · EBITDA bridge",  // period · topic; the engine adds the chapter number
   "title": "EBITDA beat plan by $354K. | All of it from gross margin.",
   "lead": "optional one sentence under the title (hidden on phones and short screens)",
-  "panel": {"title": "May EBITDA · budget to actual, $000", "chip": "vs budget", "chipTone": "info",
-            "source": "Report “Conversion GP into EBITDA”"},
+  "panel": {"title": "May EBITDA · budget to actual, $000", "chip": "vs budget", "chipTone": "info"},
   "kpis": [{"label": "EBITDA", "value": "$1.32M", "delta": "+$354K", "tone": "good", "sub": "vs $971K budget"}],  // up to 4 shown per row
   "filter": {"label": "Highlight a channel", "keys": ["Online - Direct", "In-Store Sales"], "all": "All"},
   "visuals": [ /* one or more visuals, section 6; none makes the chapter a statement */ ],
@@ -91,7 +86,7 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
   "tint": true                          // optional: force the tinted background (default alternates)
 }
 ```
-- `panel.title` is the default panel head; a visual's own `title` replaces it while that visual shows. Same for `source`.
+- `panel.title` is the default panel head; a visual's own `title` replaces it while that visual shows.
 - `kpis`: tiles above the chart. The arrow follows the sign of `delta` (▲ for "+", ▼ for "−"), the colour follows
   `tone` (`good`, `bad`, `flat`), so a cost that fell reads "▼ −6.2%" in green. A delta that is empty or `None` (also
   under one lens option) is hidden. Clicking a tile jumps to the first
@@ -99,12 +94,13 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
   cut on phones and in rows of four tiles (`validate` warns). `sub2` adds a second line under `sub` ("38.8% June YTD
   budget"). Tiles that share a `row` label sit in one row with that label on its left ("Jan–Jun Actuals", then
   "Jan–Jul Forecast"). A goal given by management is a recorded answer: a tile with `basis: {"answers": ["a1"]}`
-  may write out the numbers that answer says ("40% annual goal"). The hero's `stat` takes none of these.
+  may write out the numbers that answer says ("40% annual goal"); readers who switch Basis on see the tile marked like a
+  step. The hero's `stat` takes none of these.
   `trend: {"values": …, "goal": …, "dashedFrom": 11}` draws a small line under the tile (a scorecard): `values` are
   figures (a `$series` over the months), `goal` a figure drawn as a dashed tick, `dashedFrom` the index from which the
   line is dashed (a forecast); its end dot takes the tile's `tone`. Table rows take the same `trend` (section 6).
 - `filter`: chips above the chart. A chip highlights its key in every visual of the chapter that has it (a category,
-  series, row, leg, point label or group) and leaves the others alone. Keys must match the visual labels exactly.
+  series, row or leg) and leaves the others alone. Keys must match the visual labels exactly.
 
 ## 5 · Steps and focus
 
@@ -122,13 +118,11 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
 
 | field | works on | effect |
 |---|---|---|
-| `cats: ["May"]` | bars, line, columns, heatmap (columns) | highlight categories, dim the rest |
-| `series: ["2026"]` | bars, stacked, scatter (groups) | highlight series |
-| `rows: ["Revenue"]` | hbars, table, heatmap, waterfall (legs by `label` or `short`), columns, scatter (point labels) | highlight rows |
+| `cats: ["May"]` | bars, line, columns | highlight categories, dim the rest |
+| `series: ["2026"]` | bars, stacked | highlight series |
+| `rows: ["Revenue"]` | hbars, table, waterfall (legs by `label` or `short`), columns | highlight rows |
 | `reveal: 2` / `"all"` | waterfall | legs shown: 0 = start only; `"all"` adds the end bar and the pill |
 | `callout: {"cat": "Jul", "text": "Record $10.0M", "series": "2026"}` | bars, line | a label above one bar or point; an array for several |
-| `upto: 5` | line | draw the lines up to category index 5 (a reveal over time) |
-| `zoom: [6, 11]` | line | zoom the x-axis to category indexes 6–11 |
 | `events: [1]` | bars, line | light those events (by index); the others dim |
 | `item: 1` | cards | highlight a card (or an array) |
 | `phase: 2` | timeline | the active phase |
@@ -138,10 +132,10 @@ Each step should change what the chart shows: another visual, another highlight,
 ## 6 · Visual types
 
 Every visual takes `title` (panel head while it shows), `note` (small text under it; hidden on phones),
-`source`, `dp` (decimals of its labels), `height: "short" | "tall"`, `legend: false`, and
+`dp` (decimals of its labels), `height: "short" | "tall"`, `legend: false`, and
 `table: {"head": [...], "rows": [[...]], "note": "…"}` to replace what the panel's Data button shows (the engine
-builds that table itself for every type except `html`). Labels that can be cut on a phone take a short form: `short`
-on waterfall legs, start and end, hbars rows, columns items and scatter points; `categoryShort[]` on bars, line and
+builds that table itself). Labels that can be cut on a phone take a short form: `short`
+on waterfall legs, start and end, hbars rows and columns items; `categoryShort[]` on bars, line and
 stacked. The short form is used where the full label would be cut, and then by every sibling that has one, desktop
 included, so a short form must read well on its own.
 
@@ -150,16 +144,12 @@ included, so a short form must read well on its own.
 | `bars` | `unit`, `categories[]`, `series[{name, role, values[], forecastFrom, forecastLabel}]`, `marker{name, values[]}` (budget / last-year ticks on the focal series), `labels: "auto" \| "all" \| "focal" \| "none"`, `categoryShort[]`, `drill[]` (a chapter id per category, or null), `yMin`, `yMax`, `dp`, `events[]` (see line) | `bars(cats, [(name, values, role)], unit, marker=(name, values))` |
 | `line` | `unit`, `categories[]`, `series[{name, role, values[] (null ends a line), dash: "dashed" \| "dotted", dashedFrom}]`, `labels: "auto" \| "all" \| "none"`, `bands[{from, to, fromCat, label, above, below, basis}]`, `refs[{value, label, basis}]`, `zeroBased` (false for ratios), `hideEndLabels`, `categoryShort[]`, `events[{at, label, pos: "start" \| "mid" \| "end", tone}]` or `{from, to, label}` | `line(cats, series, unit, **kw)` |
 | `hbars` | `unit`, `mode: "value" \| "variance"`, `rows[{label, short, value, compare, note, role, drill}]`, `total{label, short, value, note}`, `sort: "desc" \| "asc" \| "abs"` (default: as given), `valueName`, `compareName`, `goodLabel`, `badLabel`, `tipNote` | `hbars([(label, value, note, compare)], unit, mode, total=(label, value), shorts={})` |
-| `waterfall` | `unit`, `legUnit` (format of the legs and the pill when it differs, e.g. totals `pct`, legs `pts`), `start{label, value, short}`, `legs[{label, value, short, tone, drill}]`, `end{label, value, short}`, `invert` (cost bridge: up is bad), `pill`, `pillTone`, `vsLabel`, `axisFrom`, `allowGap`, `layout: "auto" \| "vertical" \| "horizontal"` | `bridge((label, v), [(label, v, short)], (label, v), unit)` |
+| `waterfall` | `unit`, `legUnit` (format of the legs and the pill when it differs, e.g. totals `pct`, legs `pts`), `start{label, value, short}`, `legs[{label, value, short, tone, drill, subtotal}]`, `end{label, value, short}`, `goal{value, label, basis}`, `invert` (cost bridge: up is bad), `pill`, `pillTone`, `vsLabel`, `axisFrom`, `allowGap`, `layout: "auto" \| "vertical" \| "horizontal"` | `bridge((label, v), [(label, v, short)], (label, v), unit)` |
 | `stacked` | `mode: "share" \| "amounts"` (default share), `categories[]`, `categoryShort[]`, `series[{name, role, values[]}]` (max 5; the amounts, not shares), `unit` (of the totals above the columns) | `stacked(cats, series, mode, unit)` |
-| `columns` | `unit`, `items[{label, short, sub, value, role}]`, `delta{from, to, text}` (a bracket and pill between two items) | `columns([(label, value, role, sub)], unit, delta=(0, 2[, text]), shorts={})` |
-| `meter` | `unit`, `domain[lo, hi]`, `value{label, value}`, `marks[{label, value, role}]`, `goal{label, value}`, `caption` | `meter((label, v), domain, marks, goal)` |
+| `columns` | `unit`, `items[{label, short, sub, value, role}]`, `delta{from, to, text, invert}` (a bracket and pill between two items) | `columns([(label, value, role, sub)], unit, delta=(0, 2[, text]), shorts={})` |
 | `table` | `columns[]`, `rows[{label, cells[], level: "detail" \| "sub" \| "total" \| "ratio", invert, tone}]` (`tone`: an accent band, `s1`–`s5`, `focal`, `good`, `bad`), `signCols[]` (green/red by sign; `invert` flips a row), `groups[{label, span}]` (headers over consecutive columns from the first; an empty label leaves a gap), `corner`, `note`, `heat{cols[], scale: "seq" \| "div", mid, invert, role}`, `barCol`, rows' `trend` | `table(cols, [pl_row(...)], sign_cols=[2, 3])` |
-| `heatmap` | `unit`, `columns[]`, `rows[{label, values[], level, invert}]`, `mode: "diverging" \| "sequential"` (default: diverging when any value is negative), `invert`, `max` (caps the colour scale), `goodLabel`, `badLabel`, `corner`, `dp` | `heatmap(cols, [(label, values, invert)], unit, mode)` |
-| `scatter` | `xUnit`, `yUnit`, `points[{label, short, x, y, size, group, role}]`, `xLabel`, `yLabel`, `xName`, `yName`, `sizeName`, `sizeUnit`, `refX`, `refY` (a number or `{value, label}`), `quadrants{tl, tr, bl, br}`, `labels: "auto" \| "all" \| "none"`, `xMin/xMax/yMin/yMax`, `xZero`, `yZero` | `scatter([(label, x, y, size, group)], x_unit, y_unit, x_label, y_label, shorts={})` |
 | `cards` | `items[{k, title, value, body, tone}]` (`value`: a figure with a format, `{"$fig": "rev", "fmt": "money"}`; `tone`: an accent, `s1`–`s5`, `good`, `bad`), `cols` (max 3) | `cards([(k, title, body)])` |
 | `timeline` | `phases[{label, title, body}]`, `marks[{at, text}]`, `warn`, `warnLabel`, `list[]` | `timeline([(label, title, body)])` |
-| `html` | `html` (an HTML string, no scripts), `table` for the Data button | `html(markup, table=…)`, `spark_tiles(items)` |
 
 Notes on behaviour:
 - **statement** (a chapter without `visuals`): no panel; the title, then each step's `title` as one large phrase
@@ -175,7 +165,8 @@ Notes on behaviour:
   that would collide are dropped, the latest point winning, and a `callout` replaces the label at its point.
   `dashedFrom` (a category name or index) dashes the series from that point on and lightens the focal points there:
   a projection. `dash: "dashed"` or `"dotted"` draws a whole series so (actual, budget and forecast as three cumulative
-  lines). `bands` shade the range `from`–`to` from `fromCat` on, with texts right of the plot: `label` level with the band,
+  lines). The legend draws such a series with a dashed swatch, and a projected series adds a dashed "Forecast" swatch.
+  `bands` shade the range `from`–`to` from `fromCat` on, with texts right of the plot: `label` level with the band,
   `above` and `below` over and under it ("<20% chance"). Band edges and a reference line's `value` are figures; when management gave them (a
   goal, a likely range), record the answer and give the band or line `basis: {"answers": ["a2"]}`: its edges, value
   and labels may then write out the numbers that answer says, in the chart's unit (a `pct` value as its fraction:
@@ -201,6 +192,9 @@ Notes on behaviour:
   step, labels on the left); `layout` forces either form. Give long legs a `short` form anyway: once any label has to
   be cut, every leg that has a short form uses it, so sibling legs stay consistent (the same holds for hbars rows and
   columns items).
+  A leg with `subtotal: true` stands as a total bar at its `value` (gross billed, then net after costs): it does not
+  move the walk, and its value must equal start plus the legs before it (0.5%). `goal` draws a dashed line with its
+  `label` and value (a run rate against its target); its `value` is a figure, or a number its `basis` answer says.
 - **drill**: a bars category (`drill[]`, one entry per category), an hbars row or a waterfall leg may name the `id`
   of the chapter that details it. Tapping its figure opens the source card with "Open detail: <that chapter's rail
   label> ›", which scrolls there. The chapter must exist in the story or the save is refused; the target chapter is
@@ -211,25 +205,16 @@ Notes on behaviour:
   share in the tooltip: how a total is built (revenue by plan per month; this year billed plus still to bill next to
   last year). A series with role `soft` draws light (still to bill, a forecast part).
 - **columns**: roles default to `context` (first), `total` (middle), `focal` (last). The delta pill shows the
-  difference and its % of the first item, or the difference in pts when `unit` is `pct`; `delta.text` replaces it. Bracket two neighbouring items: a pill that
+  difference and its % of the first item, or the difference in pts when `unit` is `pct`; `delta.text` replaces it. The pill is green when the second item is higher;
+  `delta.invert: true` reads a rise as bad (a cost). Bracket two neighbouring items: a pill that
   spans a taller column covers that column's value label (`validate` warns).
-- **heatmap**: an HTML grid; cells show the value, coloured green/red by sign (diverging) or blue by size (sequential).
-  `invert: true` on a cost row makes positive read as worse. It scrolls sideways inside the panel on phones when wide.
-- **scatter**: points coloured by `group` (up to five, with a legend) or `role`. With `size`, points become bubbles
-  (area ∝ size). Labels: all when there are 8 or fewer points (5 on phones), otherwise the extremes. Highlighted
-  points (a step's `rows` or `series`, or a chip) are labelled first and always shown; other labels that would
-  collide are dropped.
 - **table**: columns whose cells are mostly words are left-aligned and wrap; numeric columns align right.
   `heat` shades the cells of `cols` by their figure: `scale: "seq"` (default) from light to dark in the `role`'s colour
   (cohorts, a sensitivity grid), `"div"` green above and red below `mid` (default 0); `invert: true` reads high as bad.
   `mid` is written like a cell, a placeholder or a figure with the same `fmt` as the shaded cells. `barCol` draws the
-  appendix's in-cell bar from that column (levers sized by impact). A row's `trend` fills a Trend column. Shaded and
+  appendix's in-cell bar from that column, headed with that column's name (levers sized by impact). A row's `trend` fills a Trend column. Shaded and
   barred columns are read back from their text, so give them one fixed format (k, m, num, pct), not compact money,
   which mixes K and M. Totals are left plain.
-- **html**: put text in HTML (grid, flex), not in SVG (SVG text shrinks with the panel and is unreadable on phones);
-  colour with `var(--focal)`, `var(--focal-soft)`, `var(--context)`, `var(--ink)`, `var(--ink-2)`, `var(--muted)`,
-  `var(--green-mark)`, `var(--bad-mark)`, `var(--line)`, `var(--surface)` so dark mode works. The panel shows it at its
-  natural height; keep it under about 380px on desktop.
 
 ## 7 · Units, roles, formats
 
@@ -239,7 +224,7 @@ Notes on behaviour:
 
 **Roles** (colour by meaning): `focal` (blue, this year), `soft` (light blue, forecast), `context` (grey, last year),
 `total` (dark, budget or a total), `good` / `bad` (green / red: better / worse only), `ink`, `s1`–`s5` (categorical
-segments, in that fixed order).
+segments, in that fixed order; a sixth series takes `s1` again, so name the roles past five).
 
 **Text conventions** (storylib formats all of these): a typographic minus (−) for negatives in text; table cells in
 accounting style, `(237)` for negatives; `n.m.` for a % that isn't meaningful; money in text as $12.7M / $354K.
@@ -269,12 +254,11 @@ tabs; a lens map on a table (or on its title, columns or rows) follows the switc
 - chapters exist, ids are unique, a chapter without visuals has no KPI tiles or chips, every step points at a
   visual and KPI that exist
 - known visual types; series have one value per category; values are numbers or null; markers match categories
-- waterfalls close (0.5%); hbars values are numbers; table and appendix rows have one cell per column
+- waterfalls close (0.5%), and each subtotal equals the walk before it; hbars values are numbers; table and appendix rows have one cell per column
 - events name categories of their chart; a trend has two or more numbers and a numeric goal
-- heatmap rows have one value per column; scatter points have numeric x and y; html has no scripts
+- a stacked `mode` is share or amounts
 - warnings: step titles over 60 characters, bodies over 260, chapter titles over 80, waterfalls over 8 legs,
-  stacked over 6 series, scatter over 40 points, heatmap over 13 columns, KPI subs over 22 characters (labels over
-  20), a columns delta that spans a column
+  stacked over 6 series, KPI subs over 22 characters (labels over 20), a columns delta that spans a column
 
 `storykit check` then renders the page and reports overlapping or clipped chart labels, sideways scrolling,
 script errors, chapters too tall to pin on desktop, charts that fail to draw when replayed with animations, and a

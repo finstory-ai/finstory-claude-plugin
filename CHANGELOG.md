@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.20 (2026-10-24)
+
+- `finstory-scroll-story`: the spec and visuals guides list only what finstory draws (meter, heatmap, scatter, html, step `upto` and `zoom` are gone). New in the spec: a waterfall leg can be a `subtotal` bar and a waterfall takes a `goal` line; a columns `delta` takes `invert`; several `$series` in one list join into one series; a KPI tile with a `basis` shows its marker; dashed lines get dashed legend swatches; the table bar column is headed with its column name. Needs the finstory app and connector with these options (KAN-354, KAN-355).
+
 ## 1.0.19 (2026-10-24)
 
 - `finstory-scroll-story`: four engine options in the spec and visuals guides. Line and bars take `events` (a dated rule or a shaded window on the time axis, which a step can light); `stacked` takes `mode: "amounts"` (columns to scale, a `soft` part drawn light); KPI tiles, hero trio figures (which also take `tone`) and table rows take a `trend` sparkline; chapter tables take `heat` shading and a `barCol` bar. A trend's values and goal and a table's `heat.mid` are figures. Needs the finstory app and connector with these options (KAN-348).

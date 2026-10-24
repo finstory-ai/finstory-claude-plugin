@@ -48,13 +48,12 @@ its components (KPI cards, charts, tables) and their figures.
 | Pie or donut | `hbars` sorted, `unit="pct"` | or `stacked` share with one column when 2–4 parts |
 | Variance table, B/(W) by row | `hbars` with `mode="variance"` | sort `"desc"` (best to worst, so colours don't zig-zag); cost rows: B/(W), not the raw change |
 | Actual vs budget vs last year of one figure | `columns` with `delta` | three columns, bracket between two |
-| Gauge, progress to target | `meter` | `goal` for the target, `marks` for budget and last year |
+| Gauge, progress to target | `hbars` with `compare`, or a KPI tile with a `trend` goal | the tick is the target |
 | Bullet (actual vs target per row) | `hbars` with `compare` | the tick is the target |
 | Two periods across named items (channels, stores) | `hbars` with `compare` (this year bar, last year tick) | reads better than two-series bars with long names |
 | P&L or KPI table | `table` with `pl_row()` / `ratio_row()` | wide ones go to the appendix |
-| Matrix of variances (lines × months, stores × lines) | `heatmap` | diverging; `invert` on cost rows |
-| Scatter or bubble | `scatter` | `size` for bubbles, `group` for colours |
-| KPI grid with sparklines | `spark_tiles()` | up to 12 tiles |
+| Matrix of variances (lines × months, stores × lines) | `table` with `heat` | `scale: "div"`; `invert` on cost rows |
+| KPI grid with sparklines | `kpis` with `trend` | four tiles per row, rows by `row` label |
 | Text block, priorities, risks | `cards` | 2–4 cards; steps highlight with `item=`; `tone` gives a card an accent, `value` a figure |
 | Roadmap, dated milestones | `timeline` | steps move through with `phase=` |
 | Annotations (pins on cells) | step text plus a highlight | annotations are the best source of steps |
@@ -74,10 +73,9 @@ its components (KPI cards, charts, tables) and their figures.
 | the size of items, ranked | `hbars` value | `hbars(rows, "k", sort="desc", total=("Total", k1(t)))` (the total is printed, not drawn) |
 | the mix (shares of a whole) over time or across measures | `stacked` | `{"type": "stacked", "unit": "m", "categories": ["Revenue", "Margin"], "series": [{"name": "North", "values": {"$series": …}}]}` |
 | one figure against two comparisons | `columns` | `columns([("2025", ly), ("Budget", b), ("2026", a)], "m", delta=(1, 2))` (for a % the pill reads in pts) |
-| progress to a goal | `meter` | `meter(("Actual", 0.33), (0.25, 0.40), marks=[("Budget", 0.316)], goal=("Target", 0.35))` |
-| how two measures relate across items | `scatter` | `scatter([(name, growth, margin, size, group)], "pct", "pct")` |
-| a variance for every item and month | `heatmap` | `heatmap(MONTHS[:9], [(line, vals, is_cost)], "k", mode="diverging")`; in finstory a `table` with `heat` (`scale: "div"`) |
-| many KPIs, each with a trend | `spark_tiles` | `spark_tiles([(label, series, "38.9%", "+0.6 pts", "good")])`; in finstory `kpis` (or hero `trio`) with `trend` |
+| progress to a goal | `hbars` with `compare`, or a `waterfall` with a `goal` | the walk from today to the goal, legs as the levers |
+| a variance for every item and month | `table` with `heat` | `"heat": {"cols": [0, 1, 2], "scale": "div"}` |
+| many KPIs, each with a trend | `kpis` (or hero `trio`) with `trend` | `"trend": {"values": {"$series": …}, "goal": "goal26"}` |
 | how a total is built (by plan, by month; billed plus still to bill) | `stacked` amounts | `{"type": "stacked", "mode": "amounts", "unit": "k", …}`, the open part with role `soft` |
 | what happened when (a price change, a launch) | `line` or `bars` with `events` | `"events": [{"at": "Feb", "label": "Price up 9 Feb", "pos": "start"}]` |
 | retention by cohort, a sensitivity grid | `table` with `heat` | `"heat": {"cols": [0, 1, 2, 3]}`; levers sized by impact: `barCol` |
@@ -145,16 +143,14 @@ its components (KPI cards, charts, tables) and their figures.
 **Crowding**
 - Long names: every label that can be cut takes a short form, used where the full one would be cut and then by
   every sibling, desktop included, so it must read well alone ("WHLSUP", not "WHLSUP BS"):
-  `categoryShort=[...]` for bars, line and stacked; `short` on waterfall legs, hbars rows, columns items and scatter
-  points (`shorts={"Marketplace & payment fees": "Fees"}` on the helpers). `check` lists each label it cut. The
+  `categoryShort=[...]` for bars, line and stacked; `short` on waterfall legs, hbars rows and columns
+  items (`shorts={"Marketplace & payment fees": "Fees"}` on the helpers). `check` lists each label it cut. The
   tooltip, the Data table and the appendix keep the full names.
 - More than 12 categories: bars thin their labels automatically; for 24–36 months prefer `line`.
 - A line whose values move less than 2% across the chart says nothing as a chart: use a table or a sentence.
 - More than 8 rows: top 7 by size plus "Other" in the chart and every row in the Data table:
   `top_hbars(rows, n=7, other='{k} other lines')`; the appendix only when the list is a finding in itself.
 - More than 5 segments: fold the smallest into "All other" (the stacked chart warns above 6).
-- More than ~8 scatter points: label only what the steps discuss (`labels="none"` plus `rows=` on steps); the
-  extremes are labelled automatically.
 
 **Structure**
 - One number only: a KPI tile or the hero stat, not a chart.
@@ -178,11 +174,11 @@ its components (KPI cards, charts, tables) and their figures.
 | stacked area | `stacked` by month (shares), or `line` per segment | same data, readable values |
 | funnel | `hbars` value mode, in stage order (no sort) | each stage's drop is a bar length |
 | treemap | `hbars`, top 7 plus "Other" | sizes compare on one axis |
-| gauge with zones | `meter` with `marks` and `goal` | zones become reference marks |
+| gauge with zones | `line` with `bands` and `refs`, or `hbars` with `compare` | zones become bands |
 | radar / spider | `hbars` per dimension, or `table` | radial scales distort |
 | histogram | `bars` over value buckets | |
-| map by region | `hbars` or `heatmap` by region | |
-| sparkline table | `spark_tiles` or `table` + a `line` visual | |
+| map by region | `hbars`, or a `table` with `heat`, by region | |
+| sparkline table | `table` with row `trend`s | |
 | Sankey, org chart, process flow | `html` (section 6), or `cards` | |
 
 ## 6 · The html escape hatch
