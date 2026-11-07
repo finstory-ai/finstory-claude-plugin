@@ -1,11 +1,11 @@
 # finstory plugin for Claude
 
-The finstory plugin for Claude, from Finstory, Inc. It connects Claude to your company's finstory workspace so you can ask questions about your actuals, budget and forecast, build and edit finstory reports, and draft board stories page by page, all from a Claude conversation.
+The finstory plugin for Claude, from Finstory, Inc. It connects Claude to your company's finstory workspace so you can ask questions about your actuals, budget and forecast, build and edit finstory reports, and build interactive scroll stories, all from a Claude conversation.
 
 The plugin bundles two things:
 
 - **The finstory connector**, a remote MCP server at `https://mcp.finstory.ai/mcp-finstory`. Its tools read your finstory data and, when you ask, create or change reports and stories in your finstory workspace. It works within your own finstory role and permissions.
-- **Four skills** that tell Claude how to work with finstory: how to answer a question about the numbers, how to build or edit a report, how to build a board story, and how to build an interactive scroll story.
+- **Three skills** that tell Claude how to work with finstory: how to answer a question about the numbers, how to build or edit a report, and how to build an interactive scroll story.
 
 It works in Claude on the web and desktop (chat and Cowork) and in Claude Code.
 
@@ -45,24 +45,23 @@ After installing, open the plugin's **Connectors** tab, connect **finstory**, an
 | --- | --- |
 | `financial-questions` | Answers questions about your numbers: variances against budget or prior year, cost lines, margins, trends and KPIs. Replies with a headline, one visual, a short reading of the drivers, and lettered options for the next cut. |
 | `report-builder` | Designs a finstory report with you, builds it as a hidden draft, previews the figures, and publishes it only when you agree. Also edits existing reports. |
-| `board-story` | Builds a board story one page at a time: agrees the pages and their order, shows each report page, asks what drove the key numbers, writes the headline and commentary, and saves the page. Where the report image can't be shown, as in Claude Code, it shows the page's key figures as a small table instead. Also rolls a story forward to a new period and exports it for PowerPoint, PDF or other formats. |
 | `finstory-scroll-story` | Builds an interactive scroll story in finstory: agrees an outline from your request, your data, the company context and last period's story; has finstory draft it without AI; asks you about what stands out (each movement against that line's usual monthly swing, unexplained gaps, uncategorized balances, last month's explanations that may no longer hold); keeps your answers with the story, with your name and the time; and writes it chapter by chapter, marking every step as data, your answer or an assumption. finstory fills in and sources every number. |
 
-Claude picks the right skill from your request. You can also name it, for example "use the finstory board-story skill".
+Claude picks the right skill from your request. You can also name it, for example "use the finstory scroll-story skill".
 
 ## Example prompts
 
 1. "How did the last closed month go against budget? Give me the three biggest variances in operating income and what drove each one."
 2. "Which cost lines are over budget year to date, and by how much?"
 3. "Build a report with revenue, gross margin and EBITDA by month for this year, actual against budget. Show me a preview before you publish it."
-4. "Draft the board story for the last closed month: a P&L page, a revenue page and a cash page, each with a headline and two lines of commentary. Ask me when the data can't explain a movement."
-5. "Open last month's board story, move it to the latest closed month and update the headlines where the story changed."
+4. "Build a scroll story for the board on the last closed month: revenue against budget, gross margin, costs and cash. Ask me when the data can't explain a movement."
+5. "Start this month's scroll story from last month's and carry over my explanations that still hold."
 
 ## Data and privacy
 
 - **The plugin itself contains only instructions.** The skills are text files. The plugin runs no code, stores nothing and contacts nothing on its own.
 - **The bundled connector** sends tool calls only to `https://mcp.finstory.ai`, on your behalf, after you sign in with your finstory login. Every call runs within your finstory role: it reads only what your role can read, and it creates or changes reports and stories only where your role allows.
-- **What the connector can change:** it creates and edits reports and stories in your finstory workspace. A new report stays off the menu for readers and editors until it is published; changes to a report or story that is already published or shared show straight away. It has no tool that deletes a whole report or story; it can remove single items (a story page, a tag, a report component or list item), and the skills tell Claude to do that only when you ask.
+- **What the connector can change:** it creates and edits reports and stories in your finstory workspace. A new report stays off the menu for readers and editors until it is published; changes to a report or story that is already published or shared show straight away. It has no tool that deletes a whole report or story; it can remove single items (a report component or list item), and the skills tell Claude to do that only when you ask.
 - **Approvals:** every connector tool is marked as read-only, additive, or able to overwrite, so Claude can ask for your approval before a change runs, depending on your Claude settings.
 - **Privacy policy:** https://finstory.ai/privacy#finstory-in-claude
 - **Documentation:** https://finstory.ai/docs/claude

@@ -1,6 +1,6 @@
 ---
 name: financial-questions
-description: Answers questions about a company's numbers held in finstory (actuals, budget, forecast, variances, KPIs, trends, cost lines, margins, cash) through the finstory connector. Runs a few focused finstory queries and replies with a one-line headline, one visual, a short reading of the drivers and lettered options for the next cut. Use when the user asks a finstory question about performance against budget, forecast or prior year, asks which lines are over or under plan, wants a metric from their finstory workspace, or follows up on an earlier finstory answer. Building a finstory report or a board story is covered by the report-builder and board-story skills.
+description: Answers questions about a company's numbers held in finstory (actuals, budget, forecast, variances, KPIs, trends, cost lines, margins, cash) through the finstory connector. Runs a few focused finstory queries and replies with a one-line headline, one visual, a short reading of the drivers and lettered options for the next cut. Use when the user asks a finstory question about performance against budget, forecast or prior year, asks which lines are over or under plan, wants a metric from their finstory workspace, or follows up on an earlier finstory answer. Building a finstory report or a scroll story is covered by the report-builder and finstory-scroll-story skills.
 ---
 
 # finstory: questions about the numbers
@@ -46,7 +46,7 @@ Explain results in business terms, the way a finance colleague would. The user c
 
 ## When the job changes
 
-If the user moves on to building or editing a finstory report, or to a board story, the report-builder or board-story skill applies; call `company_get_context` with that job and `include_narrative: false`.
+If the user moves on to building or editing a finstory report, or to a scroll story, the report-builder or finstory-scroll-story skill applies; call `company_get_context` with that job and `include_narrative: false`.
 
 ## Memory
 

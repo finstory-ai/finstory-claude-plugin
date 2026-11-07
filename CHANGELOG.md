@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.24 (2026-11-07)
+
+- Removes the `board-story` skill. finstory retires page-by-page stories and their PowerPoint export, and the connector drops the page tools (`story_add_page`, `story_add_page_content`, `story_update_page`, `story_remove_page`, `story_remove_chip`, `story_get_display_pack`, `story_get_display_pack_detail`, `story_get_page_image`) and the story export view. Stories are built as scroll stories with `finstory-scroll-story`; the other skills, the README and the manifest now point there, and nothing promises a PowerPoint or PDF export of a story. `report-builder` no longer mentions story notes pinned to a report component (KAN-564).
+
 ## 1.0.23 (2026-11-07)
 
 - All four skills: use the company memory finstory shares with Reeve. `company_get_context` with `about` lists what bears on the request; never ask again what it answers ("Still true?" when it may have changed); say when an item is used, with who and when; save answers, corrections and decisions with `company_remember`. Needs the finstory connector with `company_remember` (KAN-550).

@@ -1,6 +1,6 @@
 ---
 name: finstory-scroll-story
-description: Builds an interactive scroll story inside finstory (pinned chapters, step-by-step charts, KPI tiles, bridges, a budget/last-year switch, a Basis switch that shows what each step rests on, an appendix, dark mode and a phone layout) through the finstory connector. Claude agrees an outline from the user's request, the data, the company's memory and last period's story; finstory drafts it without AI and lists the facts that stand out; Claude asks the user about them, records the answers, and writes the words chapter by chapter, marking every claim as data, an answer or an assumption. finstory fills in and sources every number and refuses typed ones. Use whenever the user wants a finstory scroll story, a monthly or board story, an interactive, web or scrolly version of a finstory story, board pack or month-end narrative, "the 3STEP format", or a story page with a source on every number, even if they only paste a finstory story link or name a story.
+description: Builds an interactive scroll story inside finstory (pinned chapters, step-by-step charts, KPI tiles, bridges, a budget/last-year switch, a Basis switch that shows what each step rests on, an appendix, dark mode and a phone layout) through the finstory connector. Claude agrees an outline from the user's request, the data, the company's memory and last period's story; finstory drafts it without AI and lists the facts that stand out; Claude asks the user about them, records the answers, and writes the words chapter by chapter, marking every claim as data, an answer or an assumption. finstory fills in and sources every number and refuses typed ones. Use whenever the user wants a finstory scroll story, a monthly or board story, an interactive, web or scrolly finstory story, board pack or month-end narrative, "the 3STEP format", or a story page with a source on every number, even if they only paste a finstory story link or name a story.
 ---
 
 # finstory scroll story
@@ -70,7 +70,6 @@ Per chapter an `id`, a working `title` (words only), the finding it argues and i
 - **Use the whole palette**: open on a statement chapter when the headline is the message, a stacked mix when shares of
   a total are the point, cards for a short list of actions, a timeline for a plan. Bridges, mix, conversion, cost,
   working-capital and forecast reports carry angles a P&L alone does not.
-- **A finstory story** the user names (`story_get`) is a ready outline: each content page becomes a chapter.
 - **Monthly or board story**: the headline month; revenue against budget and last year by the dimension the company
   manages by; gross margin; costs; the profit bridge; cash; the outlook; an appendix. **Small business without a
   budget** (typically QuickBooks): revenue against last year by customer and product, gross margin and top cost movers,

@@ -1,6 +1,6 @@
 ---
 name: report-builder
-description: Designs, builds and edits reports in finstory through the finstory connector. Proposes a layout in plain finance terms, confirms it with the user, builds it as a hidden draft, previews the figures, and publishes only when the user agrees. Use when the user wants a new finstory report (a P&L, a budget-versus-actual view, a KPI dashboard, a trend or ranking report), wants to change an existing finstory report (add or remove a column, table, chart or tile, change its scope, number format, title or group), or asks to preview a finstory report before it is published. One-off questions about the numbers and board stories are covered by the financial-questions and board-story skills.
+description: Designs, builds and edits reports in finstory through the finstory connector. Proposes a layout in plain finance terms, confirms it with the user, builds it as a hidden draft, previews the figures, and publishes only when the user agrees. Use when the user wants a new finstory report (a P&L, a budget-versus-actual view, a KPI dashboard, a trend or ranking report), wants to change an existing finstory report (add or remove a column, table, chart or tile, change its scope, number format, title or group), or asks to preview a finstory report before it is published. One-off questions about the numbers and scroll stories are covered by the financial-questions and finstory-scroll-story skills.
 ---
 
 # finstory: building and editing reports
@@ -49,7 +49,7 @@ Show the user the finished preview and the key figures, and ask whether to publi
 
 - **Brand colours.** The brief lists the company's named brand colours, and components reference them by name, so they recolour together when the company changes its brand. If none are named yet and the user wants specific colours, suggest adding brand colours in finstory's Settings.
 - **Models.** If the user needs a model the company doesn't have yet, say so; a finstory admin adds models.
-- **Moving on.** For a question about the numbers or a board story, the financial-questions or board-story skill applies; call `company_get_context` with that job and `include_narrative: false`. A board story shows reports as they are, so change a report only when the user asks for that change.
+- **Moving on.** For a question about the numbers or a scroll story, the financial-questions or finstory-scroll-story skill applies; call `company_get_context` with that job and `include_narrative: false`. A scroll story reads reports as they are, so change a report only when the user asks for that change.
 
 ## Memory
 
