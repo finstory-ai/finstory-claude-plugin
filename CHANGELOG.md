@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.23 (2026-11-07)
+
+- All four skills: use the company memory finstory shares with Reeve. `company_get_context` with `about` lists what bears on the request; never ask again what it answers ("Still true?" when it may have changed); say when an item is used, with who and when; save answers, corrections and decisions with `company_remember`. Needs the finstory connector with `company_remember` (KAN-550).
+
 ## 1.0.22 (2026-10-24)
 
 - `finstory-scroll-story`: the format reference says to write `k.1` or `num` for amounts below $100K, as `k` rounds them to whole thousands (KAN-363).
