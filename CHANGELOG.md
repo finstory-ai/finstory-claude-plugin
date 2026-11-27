@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## 1.0.23 (2026-11-27)
+
+- `report-builder`: design principles say that a breakdown of a dimension in the header is a dynamic list of the children of the header's pick (parent `@default`), so every component follows the reader's pick, and that drill-down arrows need a fixed list (KAN-1659).
+
 ## 1.0.22 (2026-10-24)
 
 - `finstory-scroll-story`: the format reference says to write `k.1` or `num` for amounts below $100K, as `k` rounds them to whole thousands (KAN-363).
