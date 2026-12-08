@@ -48,8 +48,8 @@ Contents: 0 The rules that matter most · 1 Headlines · 2 Steps · 3 Numbers in
 - `title`: the number plus the finding, under about 45 characters: "Online − Direct missed by $661K".
 - `body`: one or two sentences, under about 220 characters: why, what it means, or what to watch.
 - Order steps from the whole to the parts, or along the bridge: start, the biggest leg, the next, the end.
-- Sources of steps, in order of preference: the page's annotations (pins on cells), the paragraphs of its subtitle,
-  then the chart itself (its biggest mover, its total, its outlier).
+- Where steps come from: the movements finstory drafted, the evidence the user answered (each answer in the step
+  that cites it), then the chart itself (its biggest mover, its total, its outlier).
 - Three to five steps per chapter. A step with nothing new to show belongs in the previous step's body.
 
 ## 3 · Numbers in text
@@ -82,18 +82,19 @@ You never type a number: every figure in text is a placeholder that finstory fil
 
 ## 5 · Stale commentary
 
-Story text is written once; reports are live. Before writing, compare the two or three figures in each page's
-subtitle with the display pack (the structure's `updatedat` dates the text).
+Story words are written once; the data under them can still move (a late journal, a reloaded month).
+- `story_update` with `scroll: {refresh: true}`, on its own, reads every figure again at the story's period and keeps
+  the words. Its reply lists each text figure that moved (was, now, and whether its direction `flipped`): rewrite
+  the steps and headlines whose claim no longer holds, keep every one that does, and say in your reply what moved.
 - Build on today's figures: a chart can only show current data, and text that contradicts its chart is worse than
   either.
-- Keep the story's page order, its questions and every claim that still holds; rewrite the rest from the data.
-- An old figure from the story's text cannot be typed into the scroll story. Say in words what changed ("the text
-  was written before the September close") and say so in your reply.
+- Next period, a story built with `basedOn` brings last period's answers back; one whose figure changed direction
+  comes back as `stillTrue` evidence. Quote it and ask "still true?" rather than carrying it over unasked.
 
 ## 6 · Hero, appendix, notes
 
 - Hero `title`: the whole story in two sentences. `lead`: the headline figures. `strong`: the watch-item. `meta`:
-  what the page covers ("13 board pages · 11 chapters", "Figures in $000 unless noted").
+  what the page covers ("11 chapters", "Figures in $000 unless noted").
 - Appendix: the tables a reader would want to look up (the P&L for the period with the lens columns, the main
   breakdown, cash flow), each with a `note` on units and sign convention.
 - Sources need no notes: finstory lists them under every chapter. `notes` are kept with the story but not shown.
