@@ -57,9 +57,9 @@ notes of your own.
 
 In one round of calls where you can:
 1. **The request**: the period, the audience (board, management team, owner), anything the user wants covered.
-2. **The data**: `report_list` for the story-ready reports, then `report_preview_values` with `dataset: true` for the
-   ones that matter, all in one message. Note what is *not* there: no budget, no classes or locations, no balance
-   sheet.
+2. **The data**: `report_list` for the published reports (a hidden draft never feeds a story), then
+   `report_preview_values` with `dataset: true` for the ones that matter, all in one message. Note what is *not*
+   there: no budget, no classes or locations, no balance sheet.
 3. **Memory**: `company_profile` (what the company sells, its segments and seasonality, KPI definitions, recurring
    drivers, the words the board uses) and the `memory` items that bear on the request.
 4. **Last period's story**: `story_list` shows each scroll story's period. `story_get` on the latest earlier one, once,
