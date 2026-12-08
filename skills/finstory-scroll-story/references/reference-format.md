@@ -57,8 +57,8 @@ Any text field can hold `{{name|format}}`:
 
 | format | reads | use |
 |---|---|---|
-| `money` (the default) | $12.7M, $354K, $950 | money in text and KPI tiles |
-| `k` / `m` | 12,705 / 12.7 | table cells in $000 or $M; below $100K write `k.1` (12.7) or `num` ($12,656), as `k` rounds $12,656 to 13 |
+| `money` (the default) | $4.2M, $210K, $950 | money in text and KPI tiles |
+| `k` / `m` | 4,200 / 4.2 | table cells in $000 or $M; below $100K write `k.1` (12.7) or `num` ($12,656), as `k` rounds $12,656 to 13 |
 | `num` | 1,250 | counts |
 | `pct` | 39.4% | a ratio, a % change, a share |
 | `pts` | 1.4 pts | a change in a ratio |
@@ -66,10 +66,10 @@ Any text field can hold `{{name|format}}`:
 | `x` | 2.5x | a multiple |
 | `updown`, `higherlower`, `overunder`, `betterworse`, `tone` | up/down/flat, higher/lower/unchanged, over/under/on, better/worse/in line, good/bad/flat | words from the sign |
 
-- `.0` to `.3` set the decimals (`pct.2`), `+` signs a rise (`money +` → +$354K), `abs` drops the sign
-  (`{{revVar|money abs}}` → $354K when you wrote the direction in words).
+- `.0` to `.3` set the decimals (`pct.2`), `+` signs a rise (`money +` → +$210K), `abs` drops the sign
+  (`{{revVar|money abs}}` → $210K when you wrote the direction in words).
 - A trailing `-` on a word format reads a rise as worse, for costs: `{{opexVar|betterworse-}}`, `{{opexVar|tone-}}`.
-- Negatives read the way the workspace prints them: −$120K, or ($120K) where it uses parentheses.
+- Negatives read the way the workspace prints them: −$95K, or ($95K) where it uses parentheses.
 - KPI tiles: `"value": "{{rev|money}}", "delta": "{{revVar|money +}}", "tone": "{{revVar|tone}}", "sub": "vs {{revBud|money}} budget"`.
 
 ## 4 · Chart values and series

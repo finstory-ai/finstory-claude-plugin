@@ -16,8 +16,8 @@ Contents: 1 Top level · 2 Lens · 3 Hero · 4 Chapters · 5 Steps and focus · 
 {
   "v": 1,
   "meta": {
-    "title": "B2C May Board Story",        // the page name, 2–4 words (browser tab)
-    "company": "Born2Cycle Group",          // top bar
+    "title": "May Board Story",            // the page name, 2–4 words (browser tab)
+    "company": "Example Group",             // top bar
     "context": "May 2026 Board Review",     // top bar, after the company
     "description": "one line",              // page description
     "currency": "$",                        // symbol used by axes, tooltips and money units
@@ -47,16 +47,16 @@ with other ids. A story has at most one lens.
 
 ```jsonc
 "hero": {
-  "eyebrow": "May 2026 Board Review · Born2Cycle",
+  "eyebrow": "May 2026 Board Review · Example Group",
   "title": "Sales beat plan. | Profit beat it by more.",   // "|" splits it; the second part shows in green
   "lead": "One or two sentences.",
   "strong": "One sentence on the watch-item (shown bold).",
   "meta": ["11 chapters", "Figures in $000 unless noted"],   // up to 4
   "card": {                                       // optional right-hand panel
     "title": "Revenue by month · $M", "chip": "Jan–May",
-    "stat": {"label": "EBITDA, May", "value": "$1.32M", "delta": "+$354K", "tone": "good", "sub": "vs $971K budget"},
+    "stat": {"label": "EBITDA, May", "value": "$1.05M", "delta": "+$210K", "tone": "good", "sub": "vs $840K budget"},
     "visual": { /* any chart visual, drawn small: bars or line work best */ },
-    "trio": [{"label": "Revenue", "value": "$12.7M", "sub": "+5.0% vs budget", "tone": "good",
+    "trio": [{"label": "Revenue", "value": "$4.2M", "sub": "+5.0% vs budget", "tone": "good",
               "trend": {"values": [ /* a $series */ ], "goal": "goalRev"}}]   // up to 3
   }
 }
@@ -72,10 +72,10 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
   "rail": "EBITDA",                     // the side-rail label, one or two words
   "section": "Profit",                  // optional group name, shown before the eyebrow (hidden on phones)
   "eyebrow": "May 2026 · EBITDA bridge",  // period · topic; the engine adds the chapter number
-  "title": "EBITDA beat plan by $354K. | All of it from gross margin.",
+  "title": "EBITDA beat plan by $210K. | All of it from gross margin.",
   "lead": "optional one sentence under the title (hidden on phones and short screens)",
   "panel": {"title": "May EBITDA · budget to actual, $000", "chip": "vs budget", "chipTone": "info"},
-  "kpis": [{"label": "EBITDA", "value": "$1.32M", "delta": "+$354K", "tone": "good", "sub": "vs $971K budget"}],  // up to 4 shown per row
+  "kpis": [{"label": "EBITDA", "value": "$1.05M", "delta": "+$210K", "tone": "good", "sub": "vs $840K budget"}],  // up to 4 shown per row
   "filter": {"label": "Highlight a channel", "keys": ["Online - Direct", "In-Store Sales"], "all": "All"},
   "visuals": [ /* one or more visuals, section 6; none makes the chapter a statement */ ],
   "steps": [ /* section 5 */ ],
@@ -101,7 +101,7 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
 ## 5 · Steps and focus
 
 ```jsonc
-{"when": "Revenue", "title": "Revenue +$605K vs budget", "body": "One or two sentences.",
+{"when": "Revenue", "title": "Revenue +$200K vs budget", "body": "One or two sentences.",
  "visual": 1, "kpi": 0, "rows": ["Revenue"]}
 ```
 - `when`: 1–3 words (green, uppercase). `title`: the number and the finding. `body`: one or two sentences.
@@ -118,7 +118,7 @@ A trio figure's `tone` (`good`, `bad`) colours its `sub` and the end dot of its 
 | `series: ["2026"]` | bars, stacked | highlight series |
 | `rows: ["Revenue"]` | hbars, table, waterfall (legs by `label` or `short`), columns | highlight rows |
 | `reveal: 2` / `"all"` | waterfall | legs shown: 0 = start only; `"all"` adds the end bar and the pill |
-| `callout: {"cat": "Jul", "text": "Record $10.0M", "series": "2026"}` | bars, line | a label above one bar or point; an array for several |
+| `callout: {"cat": "Jul", "text": "Record $4.6M", "series": "2026"}` | bars, line | a label above one bar or point; an array for several |
 | `events: [1]` | bars, line | light those events (by index); the others dim |
 | `item: 1` | cards | highlight a card (or an array) |
 | `phase: 2` | timeline | the active phase |
@@ -219,7 +219,7 @@ Notes on behaviour:
 ## 7 · Units, roles, formats
 
 **Units** (the unit the values are written in): `k` (thousands, axis "$000"), `m` (millions, "$M"), `b`, `money`
-(raw currency, auto-compact: $12.7M), `pct` (fractions: 0.394 → 39.4%), `pts` (fraction differences: 0.014 → 1.4 pts),
+(raw currency, auto-compact: $4.2M), `pct` (fractions: 0.394 → 39.4%), `pts` (fraction differences: 0.014 → 1.4 pts),
 `bps`, `x` (multiples), `days` (a cash cycle, DSO: axis "days"), `num` (plain). `dp` sets the decimals. Tooltips show money units as compact currency.
 
 **Roles** (colour by meaning): `focal` (blue, this year), `soft` (light blue, forecast), `context` (grey, last year),
@@ -227,7 +227,7 @@ Notes on behaviour:
 segments, in that fixed order; a sixth series takes `s1` again, so name the roles past five).
 
 **Text conventions**: finstory formats every figure it fills in (reference-format.md, section 3), negatives the way
-the workspace prints them (−$120K, or ($120K) where it uses parentheses); money in text as $12.7M / $354K. Write
+the workspace prints them (−$95K, or ($95K) where it uses parentheses); money in text as $4.2M / $210K. Write
 `n.m.` for a % that isn't meaningful.
 
 ## 8 · Appendix and notes
@@ -237,7 +237,7 @@ the workspace prints them (−$120K, or ($120K) where it uses parentheses); mone
   "eyebrow": "Appendix · the detail", "title": "Five tables. | Every figure, in full.", "lead": "optional",
   "tables": [{"title": "P&L · May", "note": "$000. B/(W): better / (worse) than the comparison.",
               "columns": ["Actual", "Budget", "B/(W)", "B/(W) %"], "signCols": [2, 3], "barCol": 2, "corner": "",
-              "rows": [{"label": "Net revenue", "cells": ["12,705", "12,100", "605", "5.0%"], "level": "total"}]}]
+              "rows": [{"label": "Net revenue", "cells": ["4,200", "4,000", "200", "5.0%"], "level": "total"}]}]
 },
 "notes": {
   "title": "About this story",

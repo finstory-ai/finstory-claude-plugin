@@ -16,6 +16,7 @@ The first public release since 1.0.16. It brings together the changes made from 
 - All three skills say in one line what they save to the company's memory with `company_remember`, so the user can have Claude take it back. finstory's own assistant shows an Undo for each item it remembers; in Claude a save was silent, although every editor and Reeve see a company item.
 - README: the privacy policy is a Markdown link (the directory scan did not count the bare URL as a privacy link), the data section says Claude can keep what you tell it in the workspace's memory, and the connector's removable items include a story chapter.
 - `finstory-scroll-story`: the spec, visuals and writing guides no longer describe the offline builder (the `storylib` helpers, `story.json`, the `html` escape hatch, the engine's own checks) or page stories (their annotations, subtitles and display pack). The visuals guide maps report components and data shapes onto the nine types finstory draws, with fields written as JSON; the spec says what a save refuses and what it returns to check; stale words are caught with the `refresh` save and `stillTrue` evidence.
+- `finstory-scroll-story`: the examples use a made-up company ("Example Group") and made-up amounts, the same ones finstory's own assistant uses, and the description lists only general ways to ask for a scroll story, without a customer's name (KAN-281).
 
 ## 1.0.16 (2026-10-18)
 
