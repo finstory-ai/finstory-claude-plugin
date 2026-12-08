@@ -14,6 +14,7 @@ The first public release since 1.0.16. It brings together the changes made from 
 - `finstory-scroll-story`: the format reference says to write `k.1` or `num` for amounts below $100K, as `k` rounds them to whole thousands (KAN-363).
 - All three skills now get the company background. `company_get_context` sends `company_profile` only with `include_narrative: true`, which no skill passed, so Claude worked without the profile the company's finance admins wrote. The first call now passes `include_narrative: true` and the user's request as `about`. `finstory-scroll-story` also lists `company_find_members` among its tools, since the story context names no accounts for a slice.
 - All three skills say in one line what they save to the company's memory with `company_remember`, so the user can have Claude take it back. finstory's own assistant shows an Undo for each item it remembers; in Claude a save was silent, although every editor and Reeve see a company item.
+- README: the privacy policy is a Markdown link (the directory scan did not count the bare URL as a privacy link), the data section says Claude can keep what you tell it in the workspace's memory, and the connector's removable items include a story chapter.
 
 ## 1.0.16 (2026-10-18)
 
