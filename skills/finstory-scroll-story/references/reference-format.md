@@ -18,7 +18,8 @@ Contents: 1 Sources · 2 Figures · 3 Text placeholders · 4 Chart values and se
 }
 ```
 - A report source reads the report as `report_preview_values(report_id, dataset: true, pov)` shows it: one table per
-  component, columns by position, rows by label. `pov` goes over the report's own slice, as in that tool.
+  component, columns by position, rows by label. `pov` goes over the report's own slice, as in that tool; a report
+  source that names neither a year nor a period reads the story's period.
 - A slice source is `cells.slice` from `analysis_query(…, raw_cells: true)` (template, params, pov; add `model` when
   the workspace has several). Pass it back as it came, so the question is asked again exactly.
 - Names (`pl`, `stores`) are yours; they only need to be unique within the block, and differ by more than
@@ -111,6 +112,11 @@ of that sum, and a `goal` value is a figure like any other.
   the amount.
 - A number typed into a chart's `value`, `values` or `compare`, or into a table cell.
 - `money`, `k` or `m` on a ratio (a margin, a share): use `pct` or `pts`.
+- A `pct` change whose words point the other way: a direction word right after it ("lower", "below", "smaller",
+  "higher", "above", "more") or right before it ("fell", "declined", "down", "rose", "grew", "up") must agree with its
+  sign, and pct of [a, b] is the change of a against b. On a loss (a profit line below zero) the words describe the
+  line, not the size of the loss: "the loss was {{p|pct abs}} smaller" is refused when the result improved; write
+  "{{p|pct abs}} better", or compare the two amounts.
 - A reference that does not resolve: an unknown source, row, column or figure, an ambiguous label, a calculation
   with the wrong number of inputs.
 
@@ -160,7 +166,9 @@ Axis settings (`yMin`, `yMax`, `axisFrom`) and indexes (`visual`, `kpi`, `reveal
   refused. `id` replaces an earlier
   answer, `fig` names the chapter figure it explains (that is what makes "still true?" work next period).
 - Answer text is kept word for word, numbers included. An assumption is checked like any other text: no typed numbers.
-- `basis.answers` must name answers of the same chapter. A step whose text uses figures already rests on data.
+- `basis.answers` must name answers of the same chapter. A step whose text uses figures already rests on data, unless
+  it names a cause ("because", "due to", "thanks to", "lifted by", "as a result of"): a save lists such steps, and
+  steps with no figure, under `stepsWithoutBasis`.
 - `story_get` returns `outline.answers` and `outline.basedOn`; the drawn chapter carries its answers for the Basis
   switch.
 
@@ -171,7 +179,8 @@ finstory applies no threshold:
 
 | kind | what it says |
 |---|---|
-| `movement` | a named difference: `fig`, `about` ("Revenue: Actual vs Budget"), `value`; `usualMonthlyMove` and `timesUsual` where the chapter's sources hold a monthly series of that line; `answered` when an answer names it |
+| `movement` | a named difference: `fig`, `about` ("Revenue: Actual vs Budget"), `value`; `reads` ("Actual better than Budget") where the model knows which way is good for the account (check it on a KPI: more burn is worse); `shareOfRevenue` for a cost, both sides, where the sources hold revenue; `usualMonthlyMove` and `timesUsual` where the chapter's sources hold a monthly series of that line; `answered` when an answer names it |
+| `signCheck` | a line the model counts as revenue reads below zero: revenue may be held with its sign reversed, so check the line before any margin on it (a margin or profit line below zero is no such problem) |
 | `gap` | what a bridge's listed legs leave out (the Other leg) |
 | `warning` | a slice's data warning: `code`, `member`, `detail` |
 | `catchAll` | a balance on an Uncategorized, Ask My Accountant or Suspense row |
@@ -187,7 +196,13 @@ finstory applies no threshold:
 ```
 - Datasets are sources (section 1). finstory reads them all at once and drafts per dataset: a monthly series as a
   `line`; actual against budget or last year as `hbars` (`columns` for a single line); one column as ranked
-  `hbars`; up to three KPI tiles; the lens only when the data holds both budget and last year; up to four steps from
-  the movements largest against their usual monthly move; empty lead and step bodies.
+  `hbars`; up to three KPI tiles; the lens (below); up to four steps from the movements largest against their usual
+  monthly move; empty lead and step bodies.
+- finstory knows the columns by their labels: budget, plan, forecast or fcst is budget; LY, last year, prior, PY or
+  an earlier year is last year. Where no label says last year, of months side by side the latest is the actual and
+  the one before it is read as last year (a cash report's March and October, say). A dataset read at last year's
+  period is actuals to the draft. The lens comes on when the datasets hold a budget and a last year, in one dataset or
+  between them, and its two options carry those columns' labels.
 - Figures are named `d<dataset>r<row>_<role>`: `_act`, `_bud`, `_ly`, and the differences `_dbud`, `_dly`.
-- The reply adds `draft.slots` (each empty text and the figures it may use) and `draft.left_out`.
+- The reply adds `draft.slots` (each empty text and the figures it may use) and, when something was left out,
+  `draft.left_out`. It names the chapters but does not return them: read them once with `story_get`.

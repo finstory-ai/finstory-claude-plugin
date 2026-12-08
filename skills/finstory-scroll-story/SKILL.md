@@ -58,8 +58,9 @@ notes of your own.
 In one round of calls where you can:
 1. **The request**: the period, the audience (board, management team, owner), anything the user wants covered.
 2. **The data**: `report_list` for the published reports (a hidden draft never feeds a story), then
-   `report_preview_values` with `dataset: true` for the ones that matter, all in one message. Note what is *not*
-   there: no budget, no classes or locations, no balance sheet.
+   `report_preview_values` with `dataset: true` and the story's year and period as `pov` for the ones that matter,
+   all in one message (without a `pov` a report shows its own saved period). Note what is *not* there: no budget, no
+   classes or locations, no balance sheet.
 3. **Memory**: `company_profile` (what the company sells, its segments and seasonality, KPI definitions, recurring
    drivers, the words the board uses) and the `memory` items that bear on the request.
 4. **Last period's story**: `story_list` shows each scroll story's period. `story_get` on the latest earlier one, once,
@@ -92,9 +93,13 @@ line, its angles), and adjust it once. Don't read figures out at this stage.
 story_create(storyId, pov: {year, period}, draft: {meta: {title, company, context, currency}, basedOn?: "<last period's documentId>", chapters: [{id, title, datasets}]})
 ```
 finstory reads every dataset at once and saves a first draft: charts, KPI tiles, the switch where the data has both,
-steps from the movements that stand out, and empty text. The reply gives `draft.slots` (each empty text and the
-figure names it may use), `draft.left_out` (tell the user) and `evidence` per chapter. The draft is scaffolding: keep
-its sources, figures and evidence; the chapter design is yours. `basedOn` is what makes "still true?" work next period.
+steps from the movements that stand out, and empty text. The reply gives the chapter ids, `draft.slots` (each empty
+text and the figure names it may use), `draft.left_out` when something was left out (tell the user) and `evidence`
+per chapter, but not the chapters: read them once with `story_get`. Check the switch's two option labels there: each
+is the column finstory read as budget or last year (reference-format.md section 11), and an earlier month of a cash
+report can be read as last year, so never call a side "last year" before you have checked its column. The draft is
+scaffolding: keep its sources, figures and evidence; the chapter design is yours. `basedOn` is what makes "still
+true?" work next period.
 
 ## 4 · Ask before you guess
 
@@ -124,7 +129,7 @@ each `id`; `answer: {id, ...}` replaces one.
 ```
 story_update(documentId, scroll: {chapters: [{...}, {...}, {...}]})
 ```
-- Start from the drafted chapters in `story_create`'s reply: keep their `sources` and `figures`, give each the angles
+- Start from the drafted chapters you read with `story_get`: keep their `sources` and `figures`, give each the angles
   its design calls for, turn drafted charts into the type each angle needs, drop one that repeats another. Every step
   changes the picture.
 - **Save three or four chapters per call**, and the hero and `notes` (the data gaps the story could not close)
@@ -146,11 +151,13 @@ story_update(documentId, scroll: {chapters: [{...}, {...}, {...}]})
 ## 7 · Review before you reply
 
 Use the save replies rather than reading the story back (when you must, `story_get` with `view: "summary"`):
-`charts` (no type above four); `repeatsHero`, `repeatsChapter` and `misfits` (each should be absent; every entry
-names its `problem`: fix each one); `stepsWithoutBasis` (give each listed step its basis, or confirm it rests on
-data). Then check that each step's chart shows the figure its title names, no chapter repeats another's legs, every
-movement verb has a material figure and every comparison both sides, the cited answers' numbers are in the steps, and
-tones agree (a stock build is a use of cash). Fix what fails in one more save.
+`charts` (no type above four); `repeatsHero` (chapters whose chart plots the hero's: give each another);
+`repeatsChapter` and `misfits` (fix every entry that names a `problem`; a `repeatsChapter` entry without one is a
+title or KPI tile on an earlier chapter's headline figure: give the chapter its own unless the repeat is deliberate);
+`stepsWithoutBasis` (steps with no figure, or that name a cause: give each a basis, or a figure from its chart when it
+states no cause). Then check that each step's chart shows the figure its title names, no chapter repeats another's
+legs, every movement verb has a material figure and every comparison both sides, the cited answers' numbers are in
+the steps, and tones agree (a stock build is a use of cash). Fix what fails in one more save.
 
 ## 8 · Reply
 

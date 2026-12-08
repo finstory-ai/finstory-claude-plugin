@@ -64,7 +64,9 @@ You never type a number: every figure in text is a placeholder that finstory fil
 - Name every comparison: "vs budget", "on last May", "vs the June reforecast", "vs the 2025 run rate". A column
   labelled "LY" may hold something else; check one figure before trusting a label (finstory reports sometimes carry
   the full prior year in an "LY YTD" column).
-- A ratio the board has seen (a margin, a share) comes from the report's own ratio cell, not a recalculation.
+- A ratio the board has seen (a margin, a share) comes from the report's own ratio cell, not a recalculation. A step
+  quotes what its chart shows: one of its figures must read a cell the chart reads (the same report row, or the same
+  account in a slice), or the save lists the step under `misfits`.
 - KPI subs carry one comparison in 22 characters or fewer ("vs {{revLy|money}} in 2024"); the second goes in a step.
 - A figure in the text and the same figure in its chart come from one figure name, so they always agree.
 
