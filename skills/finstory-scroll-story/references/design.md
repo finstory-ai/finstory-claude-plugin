@@ -8,7 +8,7 @@ through them. The angles:
 | level | this period against budget and last year | `columns` with `delta`, KPI tiles |
 | trend | the same measure month by month, so the reader sees whether this period is normal | `bars` with a budget `marker`; `line` for a ratio |
 | breakdown | which items made it: channel, product, store, cost line | `hbars` variance, or with a `compare` tick |
-| mix | each item's share of a total and how it shifts | `stacked` (shares only) |
+| mix | each channel's, product's or store's share of a total and how it shifts | `stacked` (shares only), not a second `hbars` |
 | ratio | what each unit keeps or costs: a margin, a conversion, fees as a share of sales, days | `line` or `columns` |
 | bridge | from the comparison to the result, leg by leg | `waterfall`, one leg revealed per step |
 | consequence | what it does to the year, to cash or to capital: year to date, forecast, net debt | `columns`, `bars`, `line` |
@@ -28,9 +28,15 @@ a bridge where a result moved against plan, ratios where the company profile nam
 
 - **Words alone.** A chapter without visuals is a statement (one large phrase per step): use one to open the story on
   its headline message or to open a section. Cards (`tone`, `value`) list a few findings or actions side by side; a
-  `timeline` shows a process or plan in phases.
+  `timeline` shows a process or plan in phases. A board story of eight or more chapters usually has at least one of
+  each: a statement opener, a stacked mix where sales split by channel or product, cards for the actions or risks, a
+  timeline when the user names a plan.
 - **One frame.** Hold the story to one frame (the month, with budget and last year on the switch). A chapter on
   another basis (year to date, a balance against December) says so in its eyebrow.
+- **Both comparisons wherever the data has them.** Every chapter whose data holds budget and last year follows the
+  switch (`$lens`), the bridge included: add the last-year report or columns as a source (an "EBITDA bridge vs last
+  year" report, a last-year column). A chapter that can show only one comparison (a statement, year to date by store,
+  the forecast) says so in its eyebrow ("vs budget only").
 - **The answer, the bridge, then the drivers.** The bridge comes before the chapters that explain its legs and stays
   at total level (revenue, cost of sales, overheads); the chapters after it add what a bridge cannot: rates, shares of
   revenue, reasons. Two chapters never draw the same legs.

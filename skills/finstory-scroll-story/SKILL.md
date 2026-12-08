@@ -17,11 +17,11 @@ cite them.
 **Trust and memory come first.** For every step a CFO can tell whether it comes from the data, from the user, or from
 your own reading, and what the user tells you this month is kept with the story for next month.
 
-## Before your first finstory call
+## The "Always allow" line
 
-Your reply's first line tells the user, before any finstory tool runs: the host may ask permission the first time
-each finstory tool is used, reading ones included, and choosing "Always allow" lets the story finish without stopping
-at each one. Say it once, in plain words, then carry on.
+Before your first finstory call, tell the user in one plain line: the host may ask permission the first time each
+finstory tool is used, reading ones included, and choosing "Always allow" lets the story finish without stopping at
+each one. If a tool ran before you said it, open the outline (step 2) with that line instead. Say it once.
 
 ## Work lean
 
@@ -78,8 +78,8 @@ Per chapter an `id`, a working `title` (words only), the finding it argues and i
   balance sheet and cash, and a data-quality chapter for what the evidence flags; never invent a budget.
 - Five chapters for a flash update, twelve to fifteen for a full board pack; a chapter without data is left out.
 
-Show the outline as a short numbered list (title, finding in a line, its angles) and adjust it once. Don't read
-figures out at this stage.
+Write the outline as text in your reply, before any question picker, as a short numbered list (title, finding in a
+line, its angles), and adjust it once. Don't read figures out at this stage.
 
 ## 3 · Draft without AI
 
@@ -105,27 +105,33 @@ answer some, skip some, or say "I don't know".
 
 ## 5 · Record the answers
 
-All of them in one call, as soon as the user replies:
+All of them in one call, as soon as the user replies, and only after `story_create` (carried-over answers too):
 ```
 story_update(documentId, scroll: {answers: [{chapter, q, a, fig?}, ...]})
 ```
 `a` is the user's answer in their own words (shorten, don't reword); `fig` a figure the chapter already has. File each
-answer under the chapter whose steps will cite it: a step may cite only its own chapter's answers. finstory stamps who
-and when and returns each `id`; `answer: {id, ...}` replaces one.
+answer under the chapter whose steps will cite it, and only under a chapter that exists: a step may cite only its own
+chapter's answers, so a chapter added later is saved before its answers. finstory stamps who and when and returns
+each `id`; `answer: {id, ...}` replaces one.
 
 ## 6 · Write the chapters, several per save
 
 ```
 story_update(documentId, scroll: {chapters: [{...}, {...}, {...}]})
 ```
-- Start from the drafted chapters (`story_create`'s reply, or `story_get` once): keep their `sources` and `figures`,
-  give each the angles its design calls for, turn drafted charts into the type each angle needs, drop one that repeats
-  another. Every step changes the picture.
-- **Save three or four chapters per call**, and the hero, appendix and `notes` (the data gaps the story could not
-  close) together in the last one. A refusal saves nothing and names the chapter and field: fix that chapter and save
-  the same list again.
-- **Write both switch positions before you save.** In a chapter with the switch, every title, lead, KPI and step reads
-  right under both options; check each claim against both comparisons first, so a chapter is written once.
+- Start from the drafted chapters in `story_create`'s reply: keep their `sources` and `figures`, give each the angles
+  its design calls for, turn drafted charts into the type each angle needs, drop one that repeats another. Every step
+  changes the picture.
+- **Save three or four chapters per call**, and the hero and `notes` (the data gaps the story could not close)
+  together in the last one. Appendix tables go in the appendix, never in chapters: save the appendix with its first
+  table, then each further table in its own call with `scroll.appendixTable` (only that table's sources are read).
+  The appendix lists its own `sources`: it cannot read a chapter's. A refusal saves nothing and names the chapter and
+  field: fix that chapter and save the same list again.
+- **Write each save straight into `story_update`**, never built in a script and printed back. Source names within a
+  chapter differ by more than capitals: a chapter with `pl` and `pL` never reaches finstory.
+- **Write both switch positions before you save.** Every chapter whose data has budget and last year follows the
+  switch, the bridge too (design.md); one that can't says so in its eyebrow ("vs budget only"). Every title, lead,
+  KPI and step reads right under both options; check each claim against both comparisons first.
 - **Every step rests on something**: data (its text uses the chapter's figures); an answer (`"basis": {"answers":
   ["a1"]}`); or an assumption (`"basis": {"assumption": "Rebates land in June, as last year."}`, said as a reading in
   the text too: "most likely…"). Never state a cause the data does not show without one of these.
@@ -134,7 +140,8 @@ story_update(documentId, scroll: {chapters: [{...}, {...}, {...}]})
 
 ## 7 · Review before you reply
 
-Use the save replies rather than reading the story back: `charts` (no type above four), `repeatsHero` (absent),
+Use the save replies rather than reading the story back (when you must, `story_get` with `view: "summary"`):
+`charts` (no type above four), `repeatsHero` (absent),
 `stepsWithoutBasis` (give each listed step its basis, or confirm it rests on data). Then check that each step's chart
 shows the figure its title names, no chapter repeats another's legs, every movement verb has a material figure and
 every comparison both sides, the cited answers' numbers are in the steps, and tones agree (a stock build is a use of

@@ -21,7 +21,8 @@ Contents: 1 Sources · 2 Figures · 3 Text placeholders · 4 Chart values and se
   component, columns by position, rows by label. `pov` goes over the report's own slice, as in that tool.
 - A slice source is `cells.slice` from `analysis_query(…, raw_cells: true)` (template, params, pov; add `model` when
   the workspace has several). Pass it back as it came, so the question is asked again exactly.
-- Names (`pl`, `stores`) are yours; they only need to be unique within the block.
+- Names (`pl`, `stores`) are yours; they only need to be unique within the block, and differ by more than
+  capitals (`pl` and `pL` in one chapter fail before the call reaches finstory).
 - Readers see each source once under the chapter's chart, as "Source: <report name> · <period>" (a slice reads
   "Analysis of <accounts>"). A `source` you write on the panel or a chart replaces it. finstory keeps the full
   detail (report id and version, slice, read time) with the story.
@@ -125,6 +126,9 @@ Axis settings (`yMin`, `yMax`, `axisFrom`) and indexes (`visual`, `kpi`, `reveal
   `{appendix}`, `{meta}`, `{lens}`, `{notes}` replace theirs, and can share one save with the chapters. Only the
   changed blocks are read again; a new `meta` re-reads every block, because the currency may have changed. A refused
   save stores nothing and names the chapter and field.
+- `{appendixTable: {index, table, sources?, figures?}}` replaces table `index` of the appendix (index = the table
+  count adds one). Only that table's sources are read; the other tables keep their figures. Its sources and figures
+  join the appendix's own; one that another table reads cannot be defined anew (give it another name).
 - Both return the chapter ids, how many figures were filled, from how many sources and when, never the figures,
   plus `charts`, `repeatsHero` and `stepsWithoutBasis` (per chapter, the positions of steps with no basis).
 - `story_get(documentId)` returns `outline`: the blocks as you wrote them, with their references.
