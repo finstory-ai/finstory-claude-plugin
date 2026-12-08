@@ -27,11 +27,13 @@ at each one. Say it once, in plain words, then carry on.
 
 Each tool result stays in the conversation for every later call, so read what you need once:
 - **Tools.** The finstory tools you need are `company_get_context`, `report_list`, `report_preview_values`,
-  `analysis_query`, `story_list`, `story_get`, `story_create` and `story_update`. Load them in one tool search where
-  the host searches for tools (for example "finstory saved stories, reports, context and story create, update").
-- **Context once.** Call `company_get_context(job: "build_story")` once. Its `tool_notes` are the server's own
-  statement of the format (they win over this skill), and it also lists the accounts, scenarios and dimensions for
-  `analysis_query`, and `company_profile` (the company's own background). Do not call it again with another job.
+  `analysis_query`, `company_find_members` (the accounts and members a slice names), `story_list`, `story_get`,
+  `story_create` and `story_update`. Load them in one tool search where the host searches for tools (for example
+  "finstory saved stories, reports, members, context and story create, update").
+- **Context once.** Call `company_get_context(job: "build_story", include_narrative: true, about: <the request>)`
+  once. Its `tool_notes` are the server's own statement of the format (they win over this skill), and it also lists
+  the models, years and periods, the `memory` that bears on the request, and `company_profile` (the company's own
+  background, sent only with `include_narrative: true`). Do not call it again with another job.
 - **References when needed.** Read each file once, at the step that needs it, never all at once:
 
 | file | read it when |
@@ -54,7 +56,7 @@ In one round of calls where you can:
    ones that matter, all in one message. Note what is *not* there: no budget, no classes or locations, no balance
    sheet.
 3. **Memory**: `company_profile` (what the company sells, its segments and seasonality, KPI definitions, recurring
-   drivers, the words the board uses).
+   drivers, the words the board uses) and the `memory` items that bear on the request.
 4. **Last period's story**: `story_list` shows each scroll story's period. `story_get` on the latest earlier one, once,
    returns its chapters, datasets and `answers` (what the user explained last time). Offer to carry those answers
    over rather than asking again.
