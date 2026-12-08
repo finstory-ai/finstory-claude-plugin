@@ -25,7 +25,7 @@ The part of the report you are changing decides the tool. Each one refuses the o
 
 ## Removing components
 
-`report_remove_component` tidies the emptied cell (and the row, if that was its last cell), so positions after it move; read what it reports, including `kept_intent_cells`. On a published report a removed component's id can't be reused, so notes pinned to it in board stories are lost for good. Mention that before removing a component from a published report, and afterwards pass on what `orphan_check` reports.
+`report_remove_component` tidies the emptied cell (and the row, if that was its last cell), so positions after it move; read what it reports, including `kept_intent_cells`.
 
 ## Merging two reports
 
@@ -35,4 +35,4 @@ Call `report_get_outline` with `validate: "draft"` on both and keep the valid on
 
 Run `report_get_outline` again, then `report_get_outline` with `validate: "final"` before re-publishing a report that is already published, and fix every issue it lists. Preview with `report_render_preview` when the change affects the layout, or `report_preview_values` when it affects figures, and show the user before publishing.
 
-Taking a report off the menu (`report_finalize` with `publish: false`), retiring it from stories, or moving it to another group with `report_move` happens only when the user asks.
+Taking a report off the menu (`report_finalize` with `publish: false`), moving it to another group with `report_move`, or retiring it into the "Recycle Bin" group (also `report_move`; someone deletes it there in the app, since the connector cannot) happens only when the user asks.
