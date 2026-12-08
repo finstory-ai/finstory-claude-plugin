@@ -1,6 +1,6 @@
 ---
 name: finstory-scroll-story
-description: Builds an interactive scroll story inside finstory (pinned chapters, step-by-step charts, KPI tiles, bridges, a budget/last-year switch, a Basis switch that shows what each step rests on, an appendix, dark mode and a phone layout) through the finstory connector. Claude agrees an outline from the user's request, the data, the company's memory and last period's story; finstory drafts it without AI and lists the facts that stand out; Claude asks the user about them, records the answers, and writes the words chapter by chapter, marking every claim as data, an answer or an assumption. finstory fills in and sources every number and refuses typed ones. Use whenever the user wants a finstory scroll story, a monthly or board story, an interactive, web or scrolly finstory story, board pack or month-end narrative, or a story page with a source on every number, even if they only paste a finstory story link or name a story.
+description: Builds and edits interactive scroll stories inside finstory (pinned chapters, step-by-step charts, KPI tiles, bridges, a budget/last-year switch, a Basis switch, an appendix and a phone layout) through the finstory connector. Claude agrees an outline from the user's request, the data, the company's memory and last period's story; finstory drafts it without AI and lists the facts that stand out; Claude asks the user about them, records the answers, and writes the words chapter by chapter, marking every claim as data, an answer or an assumption. finstory fills in and sources every number and refuses typed ones. Use whenever the user wants a finstory scroll story, a monthly or board story, an interactive, web or scrolly finstory story, board pack or month-end narrative, or a story page with a source on every number, or wants to change, refresh or roll forward a saved finstory story, even if they only paste a finstory story link or name a story.
 ---
 
 # finstory scroll story
@@ -8,6 +8,10 @@ description: Builds an interactive scroll story inside finstory (pinned chapters
 You build a scroll story straight into the user's finstory workspace. Each chapter is one argument: a pinned panel
 with a chart on the right, steps down the left, KPI tiles above the chart. finstory draws it with its own engine and
 keeps it private until a power user or admin publishes it.
+
+This skill needs the finstory connector, which comes with this plugin. If the finstory tools are not available, tell
+the user to connect finstory from the plugin's Connectors tab (or from Claude's connector settings) and sign in with
+their finstory login.
 
 **The one rule: you never write a number.** You write words and references; finstory reads every reference as the
 saving user, fills it in and stores a receipt per number. A digit typed into text or chart data is refused, naming the
@@ -27,11 +31,12 @@ each one. If a tool ran before you said it, open the outline (step 2) with that 
 
 Each tool result stays in the conversation for every later call, so read what you need once:
 - **Tools.** The finstory tools you need are `company_get_context`, `report_list`, `report_preview_values`,
-  `analysis_query`, `company_find_members` (the accounts and members a slice names), `story_list`, `story_get`,
-  `story_create` and `story_update`. Load them in one tool search where the host searches for tools (for example
-  "finstory saved stories, reports, members, context and story create, update").
+  `analysis_query`, `company_find_members` (the accounts and members a slice names), `company_remember`,
+  `story_list`, `story_get`, `story_create` and `story_update`. Load them in one tool search where the host searches
+  for tools (for example "finstory saved stories, reports, members, context, memory and story create, update").
 - **Context once.** Call `company_get_context(job: "build_story", include_narrative: true, about: <the request>)`
-  once. Its `tool_notes` are the server's own statement of the format (they win over this skill), and it also lists
+  once (`include_narrative: false` when the conversation already holds the profile). Its `tool_notes` are the
+  server's own statement of the format (they win over this skill), and it also lists
   the models, years and periods, the `memory` that bears on the request, and `company_profile` (the company's own
   background, sent only with `include_narrative: true`). Do not call it again with another job.
 - **References when needed.** Read each file once, at the step that needs it, never all at once:
@@ -141,16 +146,32 @@ story_update(documentId, scroll: {chapters: [{...}, {...}, {...}]})
 ## 7 · Review before you reply
 
 Use the save replies rather than reading the story back (when you must, `story_get` with `view: "summary"`):
-`charts` (no type above four), `repeatsHero` (absent),
-`stepsWithoutBasis` (give each listed step its basis, or confirm it rests on data). Then check that each step's chart
-shows the figure its title names, no chapter repeats another's legs, every movement verb has a material figure and
-every comparison both sides, the cited answers' numbers are in the steps, and tones agree (a stock build is a use of
-cash). Fix what fails in one more save.
+`charts` (no type above four); `repeatsHero`, `repeatsChapter` and `misfits` (each should be absent; every entry
+names its `problem`: fix each one); `stepsWithoutBasis` (give each listed step its basis, or confirm it rests on
+data). Then check that each step's chart shows the figure its title names, no chapter repeats another's legs, every
+movement verb has a material figure and every comparison both sides, the cited answers' numbers are in the steps, and
+tones agree (a stock build is a use of cash). Fix what fails in one more save.
 
 ## 8 · Reply
 
 Two to four lines: what the story covers, what the user's answers added, what was left out or assumed, and the
 story_url. The story is private to the user until a power user or admin publishes it in the app.
+
+## Changing a saved story
+
+Find the story with `story_list` (or the link the user pastes) and change only what the user asks for: a save
+rewrites the blocks it names, so never send a chapter nobody asked to change.
+- **Read only what you change**: `story_get` with `chapters: ["<id>"]`, or `view: "summary"` for the chapter list
+  and the answers.
+- **One field**: `scroll: {patch: [{chapter: "<id>" or "hero", path: "steps[2].title", value}]}`. **A chapter**:
+  `chapter` replaces the chapter with that id (or adds it at the end), `removeChapter` drops one, `order` lists every
+  chapter id in the new order. `storyId` renames the story. Then review the reply as in step 7.
+- **New data, same period** (a late journal, a reloaded month): `scroll: {refresh: true}`, on its own. It keeps the
+  words and lists each text figure that moved; rewrite the steps whose claim no longer holds (writing.md, section 5).
+- **Next period**: a new story drafted with `basedOn` the last one (steps 1 to 3), so the old one stays as its readers
+  saw it. `story_create` with `copyFrom` copies a saved story as it is, for trying a change on a copy.
+- A story uploaded in the finstory app, or a draft Reeve made in the app that the user has not kept yet, can't be
+  changed here: finstory says so, and the user changes it in the app.
 
 ## Memory
 

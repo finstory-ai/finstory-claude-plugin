@@ -110,6 +110,7 @@ of that sum, and a `goal` value is a figure like any other.
   text. "Top 10 stores" and "12M" are refused: write "the ten largest stores" or name them, and use a placeholder for
   the amount.
 - A number typed into a chart's `value`, `values` or `compare`, or into a table cell.
+- `money`, `k` or `m` on a ratio (a margin, a share): use `pct` or `pts`.
 - A reference that does not resolve: an unknown source, row, column or figure, an ambiguous label, a calculation
   with the wrong number of inputs.
 
@@ -129,9 +130,19 @@ Axis settings (`yMin`, `yMax`, `axisFrom`) and indexes (`visual`, `kpi`, `reveal
 - `{appendixTable: {index, table, sources?, figures?}}` replaces table `index` of the appendix (index = the table
   count adds one). Only that table's sources are read; the other tables keep their figures. Its sources and figures
   join the appendix's own; one that another table reads cannot be defined anew (give it another name).
-- Both return the chapter ids, how many figures were filled, from how many sources and when, never the figures,
-  plus `charts`, `repeatsHero` and `stepsWithoutBasis` (per chapter, the positions of steps with no basis).
-- `story_get(documentId)` returns `outline`: the blocks as you wrote them, with their references.
+- `{patch: [{chapter: "<id>" or "hero", path: "steps[2].visual", value}]}` sets single fields of a block (not its
+  `id` or `answers`) without sending the block again; that block is read again. `{order: [every chapter id]}` puts
+  the chapters in a new order. `storyId` beside `scroll` renames the story.
+- `{refresh: true}`, on its own, reads every figure again at the story's period and keeps the words; one figure that
+  can't be read saves nothing. The reply lists per block each text figure that moved (`at`, `fig`, `was`, `now`,
+  `change`, `pct`, `flipped`), how many chart and table values moved, and the answers tied to them; `story_get` keeps
+  it as `outline.refresh`.
+- `story_create(storyId, copyFrom: "<documentId>")` copies a saved story as it is.
+- Saves return the chapter ids, how many figures were filled, from how many sources and when, never the figures,
+  plus `charts`, `repeatsHero`, `repeatsChapter`, `misfits` (each entry with its `problem`) and `stepsWithoutBasis`
+  (per chapter, the positions of steps with no basis).
+- `story_get(documentId)` returns `outline`: the blocks as you wrote them, with their references. `chapters: [ids]`
+  limits it to those; `view: "summary"` gives only the period, `basedOn`, the chapter ids and titles, and the answers.
 - Once saved, the story stands alone: changing or deleting a report later changes nothing in it.
 
 ## 9 · Answers and basis
@@ -145,7 +156,8 @@ Axis settings (`yMin`, `yMax`, `axisFrom`) and indexes (`visual`, `kpi`, `reveal
   {"title": "June should give some back", "body": "Most likely a timing effect.", "basis": {"assumption": "The early orders were June's."}}
 ]
 ```
-- Only `scroll.answer` writes answers; a chapter that carries `answers` itself is refused. `id` replaces an earlier
+- Only `scroll.answer` (`scroll.answers` for several) writes answers; a chapter that carries `answers` itself is
+  refused. `id` replaces an earlier
   answer, `fig` names the chapter figure it explains (that is what makes "still true?" work next period).
 - Answer text is kept word for word, numbers included. An assumption is checked like any other text: no typed numbers.
 - `basis.answers` must name answers of the same chapter. A step whose text uses figures already rests on data.
