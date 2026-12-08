@@ -2,33 +2,16 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
-## 1.0.23 (2026-11-27)
+## 1.0.25 (2026-12-08)
 
-- `report-builder`: design principles say that a breakdown of a dimension in the header is a dynamic list of the children of the header's pick (parent `@default`), so every component follows the reader's pick, and that drill-down arrows need a fixed list (KAN-1659).
+The first public release since 1.0.16. It brings together the changes made from 1.0.17 to 1.0.24, which were not published one by one.
 
-## 1.0.22 (2026-10-24)
-
+- **Removes the `board-story` skill.** finstory retired page-by-page stories and their PowerPoint export, and the connector no longer has the page tools (`story_add_page`, `story_add_page_content`, `story_update_page`, `story_remove_page`, `story_remove_chip`, `story_get_display_pack`, `story_get_display_pack_detail`, `story_get_page_image`) or the story export view. Stories are built as scroll stories with `finstory-scroll-story`; the other skills, the README and the manifests point there, and nothing promises a PowerPoint or PDF export of a story. `report-builder` no longer mentions story notes pinned to a report component (KAN-564).
+- **All three skills use the company memory** finstory shares with Reeve in the finstory app. `company_get_context` with `about` lists what bears on the request; Claude never asks again what it answers ("Still true?" when it may have changed), says when an item is used, with who and when, and saves answers, corrections and decisions with `company_remember` (KAN-550).
+- `report-builder`: a breakdown of a dimension in the header is a dynamic list of the children of the header's pick (parent `@default`), so every component follows the reader's pick; drill-down arrows need a fixed list (KAN-1659).
+- `report-builder`: a drilldown goes on an account that adds up lines the statement does not show, never on a subtotal such as gross margin, EBITDA or net income, which would open lines the statement already shows.
+- `finstory-scroll-story`: the spec and visuals guides list only what finstory draws (meter, heatmap, scatter, html, step `upto` and `zoom` are gone). Line and bars take `events` (a dated rule or a shaded window on the time axis, which a step can light); `stacked` takes `mode: "amounts"`; KPI tiles, hero trio figures and table rows take a `trend` sparkline; chapter tables take `heat` shading and a `barCol` bar; a waterfall leg can be a `subtotal` bar and a waterfall takes a `goal` line; a columns `delta` takes `invert`; several `$series` in one list join into one series; bars take a `line` drawn against a right-hand axis in its own unit (KAN-348, KAN-354, KAN-355, KAN-358).
 - `finstory-scroll-story`: the format reference says to write `k.1` or `num` for amounts below $100K, as `k` rounds them to whole thousands (KAN-363).
-
-## 1.0.21 (2026-10-24)
-
-- `finstory-scroll-story`: bars take a `line` drawn against a right-hand axis in its own unit (a volume with a rate). Needs the finstory app and connector with this option (KAN-358).
-
-## 1.0.20 (2026-10-24)
-
-- `finstory-scroll-story`: the spec and visuals guides list only what finstory draws (meter, heatmap, scatter, html, step `upto` and `zoom` are gone). New in the spec: a waterfall leg can be a `subtotal` bar and a waterfall takes a `goal` line; a columns `delta` takes `invert`; several `$series` in one list join into one series; a KPI tile with a `basis` shows its marker; dashed lines get dashed legend swatches; the table bar column is headed with its column name. Needs the finstory app and connector with these options (KAN-354, KAN-355).
-
-## 1.0.19 (2026-10-24)
-
-- `finstory-scroll-story`: four engine options in the spec and visuals guides. Line and bars take `events` (a dated rule or a shaded window on the time axis, which a step can light); `stacked` takes `mode: "amounts"` (columns to scale, a `soft` part drawn light); KPI tiles, hero trio figures (which also take `tone`) and table rows take a `trend` sparkline; chapter tables take `heat` shading and a `barCol` bar. A trend's values and goal and a table's `heat.mid` are figures. Needs the finstory app and connector with these options (KAN-348).
-
-## 1.0.18 (2026-10-23)
-
-- `report-builder`: a drilldown goes on an account that adds up lines the statement does not show, never on a subtotal such as gross margin, EBITDA or net income, which would open lines the statement already shows. Found when a P&L got drilldowns on its subtotals too.
-
-## 1.0.17 (2026-10-22)
-
-- `board-story`: rolling a deck forward copies it first (`story_create` with `copyFrom`) and moves the copy, so last period's deck stays as it was. The deck itself is moved only when the user asks for that, or on a connector without `copyFrom`. Needs the finstory connector with `copyFrom` (KAN-307).
 
 ## 1.0.16 (2026-10-18)
 

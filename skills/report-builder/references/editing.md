@@ -25,7 +25,7 @@ The part of the report you are changing decides the tool. Each one refuses the o
 
 ## Removing components
 
-`report_remove_component` tidies the emptied cell (and the row, if that was its last cell), so positions after it move; read what it reports, including `kept_intent_cells`. On a published report a removed component's id can't be reused, so notes pinned to it in board stories are lost for good. Mention that before removing a component from a published report, and afterwards pass on what `orphan_check` reports.
+`report_remove_component` tidies the emptied cell (and the row, if that was its last cell), so positions after it move; read what it reports, including `kept_intent_cells`.
 
 ## Merging two reports
 
