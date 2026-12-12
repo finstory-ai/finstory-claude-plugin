@@ -177,8 +177,8 @@ rewrites the blocks it names, so never send a chapter nobody asked to change.
   words and lists each text figure that moved; rewrite the steps whose claim no longer holds (writing.md, section 5).
 - **Next period**: a new story drafted with `basedOn` the last one (steps 1 to 3), so the old one stays as its readers
   saw it. `story_create` with `copyFrom` copies a saved story as it is, for trying a change on a copy.
-- A story uploaded in the finstory app, or a draft Reeve made in the app that the user has not kept yet, can't be
-  changed here: finstory says so, and the user changes it in the app.
+- A draft Reeve made in the app that the user has not kept yet can't be changed here: finstory says so, and the user
+  keeps or discards it in the app.
 
 ## Memory
 
