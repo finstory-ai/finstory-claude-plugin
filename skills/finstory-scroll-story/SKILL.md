@@ -131,12 +131,15 @@ story_update(documentId, scroll: {chapters: [{...}, {...}, {...}]})
 ```
 - Start from the drafted chapters you read with `story_get`: keep their `sources` and `figures`, give each the angles
   its design calls for, turn drafted charts into the type each angle needs, drop one that repeats another. Every step
-  changes the picture.
+  gets its own visual (its `visual` index): two steps on one chart come back as a misfit naming both.
 - **Save three or four chapters per call**, and the hero and `notes` (the data gaps the story could not close)
   together in the last one. Appendix tables go in the appendix, never in chapters: save the appendix with its first
   table, then each further table in its own call with `scroll.appendixTable` (only that table's sources are read).
   The appendix lists its own `sources`: it cannot read a chapter's. A refusal saves nothing and names the chapter and
   field: fix that chapter and save the same list again.
+- **Read figures by row name, never by position**: `{"$ref": "pl", "row": "Recurring revenue", "col": "Actual"}`,
+  the row's label as `report_preview_values` with `dataset` gives it. A position is saved as its row's label; a row
+  the report no longer has refuses the save and names it.
 - **Write each save straight into `story_update`**, never built in a script and printed back. Source names within a
   chapter differ by more than capitals: a chapter with `pl` and `pL` never reaches finstory.
 - **Write both switch positions before you save.** Every chapter whose data has budget and last year follows the

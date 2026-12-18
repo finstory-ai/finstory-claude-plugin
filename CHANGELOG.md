@@ -2,6 +2,10 @@
 
 All notable changes to the finstory plugin are recorded here. The version is the one in `.claude-plugin/plugin.json`.
 
+## Unreleased
+
+- `finstory-scroll-story`: every step gets its own visual (two steps on one chart come back as a misfit), and figures read report rows by name, never by position: finstory saves a position as its row's label and refuses a save whose row the report no longer has (KAN-2012, KAN-2014).
+
 ## 1.0.25 (2026-12-08)
 
 The first public release since 1.0.16. It brings together the changes made from 1.0.17 to 1.0.24, which were not published one by one.
